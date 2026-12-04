@@ -37,6 +37,6 @@ Combine modules by responsibility. Marketing governs claims and persuasion. The 
 
 ## Completion
 
-For a complete visual design, follow [visual QA](core/visual-qa.md) and inspect rendered work in the intended medium. For a complete commercial publication, use the [commercial brief](templates/commercial-brief.md) to connect claims, proof, page order and review. For publications, review all rendered final pages and an ordered thumbnail overview, plus device or print checks applicable to the agreed delivery. When assets, devices or rendering are unavailable, state what remains unchecked and label provisional output accordingly.
+For a complete visual design, [inspect the render and critique its aesthetic quality](core/visual-qa.md) in the intended medium. Resolve material weaknesses in visual idea, focus, rhythm or brand recognition before final delivery. For a complete commercial publication, use the [commercial brief](templates/commercial-brief.md) to connect claims, proof, page order and review. For publications, review all rendered final pages and an ordered thumbnail overview, plus device or print checks applicable to the agreed delivery. When assets, devices or rendering are unavailable, state what remains unchecked and label provisional output accordingly.
 
 Report deliverables, relevant decisions, verification performed and remaining issues.

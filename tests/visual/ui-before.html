@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Field records · Fieldnote</title>
+<style>
+:root {
+  --forest: #143331;
+  --lime: #e4f17b;
+  --paper: #f4f2e9;
+  --ink: #152724;
+  --rule: #14333133;
+  --muted: #152724ba;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; grid-template-columns: 220px minmax(0, 1fr); background: var(--paper); color: var(--ink); font: 15px/1.5 Arial, sans-serif; }
+a, button { font: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.sidebar { background: var(--forest); color: var(--paper); padding: 32px 24px; }
+.brand { margin: 0; font: 28px/1.06 Georgia, serif; letter-spacing: -.03em; }
+.brand-subtitle { margin: 5px 0 38px; font-size: 13px; }
+nav ul { display: grid; gap: 6px; list-style: none; padding: 0; margin: 0; }
+nav a { display: block; padding: 9px 12px; color: inherit; text-decoration: none; border-radius: 4px; }
+nav a[aria-current] { background: #f4f2e921; box-shadow: inset 3px 0 var(--lime); }
+main { width: 100%; max-width: 1290px; padding: 48px 48px 64px; }
+.heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
+h1, h2 { font-family: Georgia, serif; font-weight: normal; letter-spacing: -.03em; line-height: 1.1; margin: 0; }
+h1 { font-size: 47px; }
+h2 { font-size: 27px; margin-bottom: 17px; }
+.intro { margin: 10px 0 0; color: var(--muted); }
+.new { border: 1px solid var(--forest); border-radius: 4px; padding: 10px 16px; background: var(--forest); color: var(--paper); font-weight: bold; }
+.new:focus-visible { outline-color: var(--forest); }
+.summary { margin: 31px 0 41px; border-block: 1px solid var(--rule); display: grid; grid-template-columns: repeat(3, 1fr); }
+.metric { display: flex; flex-direction: column; padding: 14px 21px 17px; }
+.metric:first-child { padding-left: 0; }
+.metric + .metric { border-left: 1px solid var(--rule); }
+.metric dt { order: 2; font-size: 14px; color: var(--muted); margin-top: 3px; }
+.metric dd { margin: 0; font: 31px/1.2 Georgia, serif; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+thead { background: #1433310a; }
+td, th { padding: 14px 15px; }
+tbody tr { border-bottom: 1px solid var(--rule); }
+tbody th { font-weight: 600; }
+th[scope=col] { color: var(--muted); font-size: 13px; }
+.status { display: inline-block; border-radius: 4px; padding: 3px 8px; white-space: nowrap; background: #14333110; font-size: 13px; }
+.waiting { background: var(--lime); }
+</style>
+</head>
+<body>
+  <aside class="sidebar">
+    <p class="brand">Fieldnote</p>
+    <p class="brand-subtitle">Collections Lab</p>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#field-records" aria-current="page">Field records</a></li>
+        <li><a href="#sites">Sites</a></li>
+        <li><a href="#settings">Settings</a></li>
+      </ul>
+    </nav>
+  </aside>
+  <main id="field-records">
+    <header class="heading">
+      <div><h1>Field records</h1><p class="intro">Review observations before they enter the collection.</p></div>
+      <button class="new" type="button">New record</button>
+    </header>
+    <dl class="summary" aria-label="Record counts">
+      <div class="metric"><dt>observations</dt><dd>12</dd></div>
+      <div class="metric"><dt>awaiting review</dt><dd>3</dd></div>
+      <div class="metric"><dt>verified</dt><dd>9</dd></div>
+    </dl>
+    <section aria-labelledby="latest">
+      <h2 id="latest">Latest observations</h2>
+      <table>
+        <thead><tr><th scope="col">Observation</th><th scope="col">Site</th><th scope="col">Date</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Saltmarsh rush</th><td>North bank</td><td>17 Oct</td><td><span class="status waiting">Awaiting review</span></td></tr>
+          <tr><th scope="row">Sea aster</th><td>East pool</td><td>16 Oct</td><td><span class="status">Verified</span></td></tr>
+          <tr><th scope="row">Common glasswort</th><td>North bank</td><td>16 Oct</td><td><span class="status">Verified</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

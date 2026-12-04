@@ -25,6 +25,7 @@ Verification in this mode:
 
 - For a tiny edit, run the smallest useful check. For screen-level edits, use the project’s normal checks when available.
 - For small or partial edits, use browser QA when requested or when the project requires it. For a complete visual deliverable, render and inspect the affected surfaces at the target sizes.
+- For substantial composition changes, compare the current and revised screens with the same task and data. Use the [visual critique](../core/visual-qa.md#critique-the-design-independently) to check emphasis and scan order within approved rules.
 - Confirm the final UI follows the existing `DESIGN.md` and token intent, not just that it compiles.
 
 ## Choose the depth

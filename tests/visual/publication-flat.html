@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>A record of the marsh — Fieldnote</title>
+<style>
+:root {
+  --forest: #143331;
+  --lime: #e4f17b;
+  --paper: #f4f2e9;
+  --ink: #152724;
+  --serif: Georgia, serif;
+  --sans: Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+@page { size: 148mm 210mm; margin: 0; }
+html { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+body { margin: 0; color: var(--ink); font: 10.5pt/1.45 var(--sans); }
+.sheet {
+  width: 148mm;
+  height: 210mm;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--paper);
+  break-after: page;
+}
+.sheet:last-child { break-after: auto; }
+p, h1, h2, h3, ol { margin: 0; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; }
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-inline: 12mm;
+  padding: 8mm 0 4mm;
+  border-bottom: 1px solid currentColor;
+  font: bold 8pt/1 var(--sans);
+  letter-spacing: .12em;
+}
+.cover {
+  background: var(--forest);
+  color: var(--paper);
+  grid-template-rows: auto 67mm 1fr;
+}
+.cover hgroup { margin: 8mm 12mm 0; }
+.cover h1 { font-size: 55pt; line-height: .93; letter-spacing: -.055em; }
+.cover h1 span { color: var(--lime); display: block; }
+.cover hgroup p { margin-top: 5mm; font-size: 12pt; }
+.cover .scene { min-height: 0; margin: 0; position: relative; }
+.cover img { width: 100%; height: 100%; object-fit: cover; position: absolute; }
+.cover .intro {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 88mm;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 5mm 12mm 6mm 6mm;
+}
+.method h2 { margin: 8mm 12mm 7mm; font-size: 39pt; line-height: .98; letter-spacing: -.045em; }
+.steps { list-style: none; padding: 0; margin: 0 12mm 8mm; }
+.steps li {
+  display: grid;
+  grid-template-columns: 24mm 1fr;
+  gap: 7mm;
+  align-items: center;
+  min-height: 43mm;
+  border-top: 1px solid var(--forest);
+}
+.steps li:last-child { border-bottom: 1px solid var(--forest); }
+.steps b {
+  color: var(--forest);
+  font: 43pt/.9 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -.08em;
+}
+.steps h3 { font-size: 21pt; line-height: 1.05; margin-bottom: 2mm; }
+.steps p { max-width: 58mm; text-wrap: pretty; }
+.close { background: var(--lime); grid-template-rows: auto auto 1fr; }
+.close h2 {
+  margin: 40mm 12mm 0;
+  font-size: 54pt;
+  line-height: .92;
+  letter-spacing: -.06em;
+  max-width: 108mm;
+}
+.close section {
+  margin: 12mm 12mm 0 29mm;
+  align-self: start;
+  padding-top: 5mm;
+  border-top: 1px solid var(--forest);
+}
+.close p + p { margin-top: 2.5mm; text-wrap: balance; }
+.cta {
+  display: inline-block;
+  color: var(--paper);
+  background: var(--forest);
+  font-weight: bold;
+  margin-top: 6mm;
+  padding: 3mm 5mm;
+}
+
+/* Control: preserve page dimensions, words and image. Equalize emphasis and color. */
+.cover, .close { background: var(--paper); color: var(--ink); }
+.cover h1, .method h2, .close h2 { font-size: 23pt; line-height: 1.15; letter-spacing: 0; }
+.cover h1 span { color: inherit; display: inline; }
+.cover hgroup { margin-top: 19mm; }
+.cover .scene { margin-inline: 12mm; }
+.cover img { position: static; display: block; height: 68mm; }
+.cover .intro { position: static; width: auto; padding: 4mm 0 0; }
+.steps b, .steps h3 { font: 14pt/1.2 var(--sans); color: inherit; }
+.steps li { min-height: 25mm; }
+.close h2 { margin-top: 19mm; }
+.close section { margin: 63mm 12mm 0; }
+.cta { color: var(--ink); background: transparent; padding-inline: 0; }
+</style>
+<body>
+<article class="sheet cover">
+  <header class="masthead">FIELDNOTE / COLLECTIONS LAB</header>
+  <hgroup>
+    <h1>A record of <span>the marsh</span></h1>
+    <p>A field kit for local nature collections</p>
+  </hgroup>
+  <div class="scene">
+    <img src="marsh.jpg" alt="Open salt marsh with low grasses under scattered clouds">
+    <p class="intro">Help volunteer teams document marsh plants consistently, from the first photograph to a verified collection record.</p>
+  </div>
+</article>
+<article class="sheet method">
+  <header class="masthead">FIELDNOTE / COLLECTIONS LAB <span>02</span></header>
+  <main>
+    <h2>From shore to shelf</h2>
+    <ol class="steps">
+      <li><b aria-hidden="true">01</b><div><h3>Frame the plant</h3><p>Include the whole plant, habitat and a scale reference.</p></div></li>
+      <li><b aria-hidden="true">02</b><div><h3>Tag the observation</h3><p>Record the date, location and habitat before leaving the site.</p></div></li>
+      <li><b aria-hidden="true">03</b><div><h3>Verify the record</h3><p>A second volunteer checks identifiers against the field log.</p></div></li>
+    </ol>
+  </main>
+</article>
+<article class="sheet close">
+  <header class="masthead">FIELDNOTE / COLLECTIONS LAB <span>03</span></header>
+  <h2>Plan a first<br>field day</h2>
+  <section aria-label="Field day planning">
+    <p>Bring a phone, a ruler and a shared field log.</p>
+    <p>Start with one site and compare five records at the end of the day.</p>
+    <span class="cta">Request the field kit</span>
+  </section>
+</article>
+</body>
+</html>

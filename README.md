@@ -54,6 +54,10 @@ cp -n shared-design-systems.example.json shared-design-systems.local.json
 
 营销设计先明确读者和决策阶段，建立主张与证据清单。编辑设计把内容组织成逐页阅读路径，校对中英文排版、图文关系与页面节奏。完整交付默认检查最终导出的每一页、全部页面缩略图和约定的阅读场景。印刷按供应商规范检验。
 
+## 审美审稿
+
+完整设计先用真实内容确认主次和构图，再检查成品上的视觉焦点、版式节奏、品牌线索与阅读代价。技术检查通过后仍需审看渲染结果。商业出版物从整页和全册节奏出发，容器、色块与装饰要能解释其作用。[构图技法](core/design-process.md#choose-composition-techniques) · [独立审稿](core/visual-qa.md#critique-the-design-independently) · [实渲对照](tests/scenarios.md#220-视觉表现对照)
+
 ## 仓库导航
 
 | 路径 | 用途 |

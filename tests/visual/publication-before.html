@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A record of the marsh</title>
+<style>
+:root {
+  --forest: #143331;
+  --lime: #e4f17b;
+  --paper: #f4f2e9;
+  --ink: #152724;
+}
+@page { size: 148mm 210mm; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; color: var(--ink); background: var(--paper); font: 11pt/1.45 Arial, sans-serif; }
+body { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.page { width: 148mm; height: 210mm; padding: 15mm 14mm 13mm; display: flex; flex-direction: column; break-after: page; }
+.page:last-child { break-after: auto; }
+.wordmark { margin: 0; font-size: 8pt; font-weight: bold; letter-spacing: .14em; color: var(--forest); }
+h1, h2 { font-family: Georgia, serif; font-weight: normal; line-height: 1.05; letter-spacing: -.035em; margin: 0; }
+h1 { font-size: 39pt; margin: 15mm 0 5mm; max-width: 100mm; text-wrap: balance; }
+h2 { font-size: 35pt; }
+.subtitle { font-size: 12pt; margin: 0 0 9mm; }
+.cover img { display: block; width: 120mm; height: 76mm; object-fit: cover; object-position: center; }
+.intro { margin: 7mm 0 0; max-width: 100mm; }
+.running-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1px solid #14333150; padding-bottom: 4mm; }
+.folio { font-size: 8pt; letter-spacing: .1em; }
+.guide h2 { margin: 15mm 0 13mm; }
+.steps { display: grid; list-style: none; padding: 0; margin: 0; }
+.steps li { min-height: 29mm; display: grid; grid-template-columns: 13mm 1fr; align-items: start; border-top: 1px solid #14333150; padding: 5mm 0; }
+.steps li:last-child { border-bottom: 1px solid #14333150; }
+.step-number { padding-top: 1.4mm; font-size: 9pt; }
+.steps h3 { font-family: Georgia, serif; font-size: 18pt; line-height: 1.12; font-weight: normal; margin: 0 0 2mm; }
+.steps p { margin: 0; text-wrap: pretty; }
+.close { color: var(--paper); background: var(--forest); }
+.close .wordmark { color: var(--paper); }
+.close .running-head { border-color: #f4f2e960; }
+.close-copy { margin-top: 39mm; }
+.close-copy h2 { max-width: 105mm; margin: 0 0 8mm; }
+.close-copy p { margin: 0 0 4mm; max-width: 83mm; }
+.cta { display: inline-block; margin-top: 6mm; padding: 3mm 5mm; background: var(--lime); color: var(--ink); font-weight: bold; font-size: 10pt; }
+</style>
+</head>
+<body>
+  <section class="page cover" aria-labelledby="title">
+    <p class="wordmark">FIELDNOTE / COLLECTIONS LAB</p>
+    <h1 id="title">A record of the marsh</h1>
+    <p class="subtitle">A field kit for local nature collections</p>
+    <img src="marsh.jpg" alt="A view of the marsh">
+    <p class="intro">Help volunteer teams document marsh plants consistently, from the first photograph to a verified collection record.</p>
+  </section>
+  <section class="page guide" aria-labelledby="guide">
+    <header class="running-head"><p class="wordmark">FIELDNOTE / COLLECTIONS LAB</p><span class="folio">02</span></header>
+    <h2 id="guide">From shore to shelf</h2>
+    <ol class="steps">
+      <li><span class="step-number" aria-hidden="true">01</span><div><h3>Frame the plant</h3><p>Include the whole plant, habitat and a scale reference.</p></div></li>
+      <li><span class="step-number" aria-hidden="true">02</span><div><h3>Tag the observation</h3><p>Record the date, location and habitat before leaving the site.</p></div></li>
+      <li><span class="step-number" aria-hidden="true">03</span><div><h3>Verify the record</h3><p>A second volunteer checks identifiers against the field log.</p></div></li>
+    </ol>
+  </section>
+  <section class="page close" aria-labelledby="close">
+    <header class="running-head"><p class="wordmark">FIELDNOTE / COLLECTIONS LAB</p><span class="folio">03</span></header>
+    <div class="close-copy">
+      <h2 id="close">Plan a first field day</h2>
+      <p>Bring a phone, a ruler and a shared field log.</p>
+      <p>Start with one site and compare five records at the end of the day.</p>
+      <span class="cta">Request the field kit</span>
+    </div>
+  </section>
+</body>
+</html>

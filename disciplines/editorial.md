@@ -11,6 +11,12 @@ Use for brochures, casebooks, handbooks, catalogs, reports and other reading-fir
 5. Sequence pages by purpose. Use the cover for identity and a clear promise, a chapter opening for orientation, interior pages for explanation and proof, and the closing page for action or reference. Alternate spacious and dense pages, full and inset visuals, and short and continuous reading. Keep headings, captions, page numbers and alignment anchors recognizable. Use spreads where they are read together and check independent pages when distributed as a digital PDF.
 6. Choose an authoring tool that supports the needed text, imagery, accessibility and handoff. Consider a publishing tool for complex print, a document editor for frequent text revisions, and a layout-aware code workflow when reproducibility matters. Check export features before committing to the production path.
 
+## Compose the page as a whole
+
+Choose what the reader should see first and block out the type area, dominant object, reading path and quiet space together. Start with typography, imagery, graphic relationships and alignment. Add an enclosure, rule, accent stripe, badge or color field only when it expresses grouping, comparison, source/status or an intentional turn in the sequence. Test by removing it and rebuilding the hierarchy with type, scale, placement or spacing. If the unboxed page becomes flat, find the missing focal decision.
+
+For a new direction, compare two treatments of the same cover and at least one interior before repeating the layout. Hold recognizable type and alignment cues steady while shifting the emphasis between scene, explanation, proof and action. Use trim, fold and binding constraints when judging a full-bleed image or a crossing composition. See the [composition techniques](../core/design-process.md#choose-composition-techniques) and [independent critique](../core/visual-qa.md#critique-the-design-independently).
+
 ## Typography and images
 
 - Define named styles for display, section, heading, body, pull quote, caption, note and figure labels as needed. Specify family, weight, size, leading, spacing before/after and alignment. Test actual content, including names, URLs, mixed numerals and punctuation. Measure line length against the audience and viewing size. Tune leading and paragraph spacing before tightening text to fit.
