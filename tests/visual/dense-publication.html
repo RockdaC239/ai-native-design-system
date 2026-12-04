@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>澄序技术 · 信息密集型内页验证</title>
+<link rel="stylesheet" href="dense-common.css">
+<link id="layout" rel="stylesheet" href="dense-after.css">
+<script>if (new URLSearchParams(location.search).has('before')) document.getElementById('layout').href = 'dense-before.css';</script>
+</head>
+<body>
+<main>
+<article class="sheet company">
+  <header class="running"><strong>澄序技术 <span lang="en">CLEARTRACE</span></strong><span>企业服务 <span lang="en">/ CAPABILITIES</span></span></header>
+  <div class="content">
+    <h1>让设备交接有据可查</h1>
+    <p class="deck">面向多班组制造现场，把分散在纸单、群聊与共享表中的维修记录，整理成可回查的工单、责任与验收证据。</p>
+    <div class="main-note">
+      <section>
+        <h2>从一个现有班组开始</h2>
+        <p>先选一条产线和两种高频故障。值班长提供过去两周的工单与交接记录，维修主管确认设备编号、必填字段和验收人。澄序团队根据现行流程配置入口与权限，保留既有 <span lang="en">ERP</span> 的设备主数据。</p>
+        <p>试点期间，现场人员只需在原有交接节点补齐故障、处置、图片与复核状态。每周复盘缺项和重复记录，确认登记负担与追溯收益后，再决定是否扩展到其他班组。</p>
+      </section>
+      <aside>
+        <h2>实施边界</h2>
+        <dl>
+          <dt>周期</dt><dd>两周试点，交付配置和<span class="keep">复盘记录</span>。</dd>
+          <dt>数据</dt><dd>设备台账通过 <span lang="en">CSV</span> 导入，图片默认留在客户环境。</dd>
+          <dt>接口</dt><dd><span lang="en">API</span> 回写须确认授权、字段映射及失败重试规则。</dd>
+        </dl>
+      </aside>
+    </div>
+    <section class="service">
+      <h2>每一阶段交付什么</h2>
+      <table>
+        <thead><tr><th scope="col">阶段</th><th scope="col">现场要完成</th><th scope="col">交付与验收</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">现场梳理</th><td>核对设备编号、班组和例外流程；确认哪些记录允许跨班组查看。</td><td>流程图、字段清单和权限表，经现场负责人确认。</td></tr>
+          <tr><th scope="row">小范围试点</th><td>选择至少 12 条典型工单，记录提交及复核状态；定期抽样回查。</td><td>可用工单入口、回查记录和<span class="keep">缺项清单</span>。</td></tr>
+          <tr><th scope="row">上线评估</th><td>处理未闭环项，并与原流程比较登记时间与查找成本。</td><td>试点复盘、扩展范围及实施排期。各项承诺以项目确认单为准。</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="closing"><h2>适合先谈哪些情况</h2><p>已有设备台账，但交接记录靠人工整理；班组需要共享同一条维修历史；验收材料散落在个人设备或群聊。若设备编号仍未统一，可先做台账清理与责任人确认。</p></section>
+  </div>
+  <footer><span>澄序技术 · 企业服务与教育样张 / 虚构示例</span><span>01 / 03</span></footer>
+</article>
+
+<article class="sheet case">
+  <header class="running"><strong>澄序技术 <span lang="en">CLEARTRACE</span></strong><span>产品案例 <span lang="en">/ CASE STUDY</span></span></header>
+  <div class="content">
+    <h1>把班组交接变成可复核工单</h1>
+    <p class="deck">演示案例。设备 <span lang="en">MX-07</span> 出现轴承异常，交接时只有群聊图片；下一班无法确认上次处置和下一步责任。</p>
+    <section class="comparison">
+      <div><h2>原流程</h2><p>拍照发群，口头说明。维修人员从聊天记录找设备和时间，值班长另抄一份表，复核结果难与原工单关联。</p></div>
+      <div><h2>试行流程</h2><p>扫码带出设备编号，把处置、附件和复核状态写入同一工单。交接按设备过滤，未复核项保留责任人。</p></div>
+    </section>
+    <section class="workflow">
+      <h2>操作路径</h2>
+      <ol>
+        <li><b>登记</b><span>值班员录故障、设备和责任人。</span></li>
+        <li><b>处理</b><span>维修员补处置记录和现场图片。</span></li>
+        <li><b>复核</b><span>值班长核对照片、时间和<span class="keep">完成条件。</span></span></li>
+      </ol>
+    </section>
+    <figure class="evidence">
+      <div class="capture">
+        <img src="dense-capture.png" width="720" height="284" alt="ClearTrace 演示界面，工单 CT-024 的设备信息、附件和待复核状态。">
+        <span class="marker marker-one" aria-hidden="true">1</span>
+        <span class="marker marker-two" aria-hidden="true">2</span>
+      </div>
+      <figcaption>
+        <h2>图 1 · 工单 <span lang="en">CT-024</span></h2>
+        <p><b>1　设备与责任</b>：设备 <span lang="en">MX-07</span> 和维修班组<span class="keep">来自台账。</span></p>
+        <p><b>2　附件与复核</b>：同页可查附件和<span class="keep">待复核状态。</span></p>
+        <p class="source">来源：本仓库原创演示界面的实际截图，记录为模拟数据。</p>
+      </figcaption>
+    </figure>
+    <section class="outcomes">
+      <div class="outcome-context">
+        <h2>演练中可观察到什么</h2>
+        <p>以“交接时可同时找到设备、处置和责任人”为完整口径，两批各 12 条模拟工单的记录如下。</p>
+        <p class="source">样本为构造数据。两批未配对，差异仅用于说明读数，不作为真实客户成果、因果提升或生产承诺。</p>
+      </div>
+      <dl class="measures" aria-label="含设备、处置和责任人的模拟工单">
+        <div><dt>原流程</dt><dd><span class="bar" aria-hidden="true" style="--share:75%"></span><span class="value">9 / 12 条</span></dd></div>
+        <div><dt>试行流程</dt><dd><span class="bar" aria-hidden="true" style="--share:91.6667%"></span><span class="value">11 / 12 条</span></dd></div>
+      </dl>
+    </section>
+  </div>
+  <footer><span>澄序技术 · 企业服务与教育样张 / 虚构示例</span><span>02 / 03</span></footer>
+</article>
+
+<article class="sheet learning">
+  <header class="running"><strong>澄序技术 <span lang="en">CLEARTRACE</span></strong><span>课程介绍 <span lang="en">/ COURSE GUIDE</span></span></header>
+  <div class="content">
+    <h1>用数据讲清一份校园观察</h1>
+    <p class="deck">为 12–15 岁学员设计的四周项目课。学生选定一个可观察的问题，用<span lang="en"> CSV </span>记录样本，再以一张图表和一页说明呈现发现与局限。</p>
+    <div class="main-note">
+      <section>
+        <h2>学生会做什么</h2>
+        <p>重复观察校园树荫、植被或步行路线，每组选择一个对比条件，例如午前与午后。教师提供一个空白记录表和可修改的 <span lang="en">Python</span> 笔记本，引导学生检查缺项、单位和异常值，再决定图表应该比较什么。</p>
+        <p>结课展示时，学生需要解释数据如何收集、图表表达的证据有何限制，并清楚标记尚待验证的判断。教师按记录完整性、读图清晰度与说明质量给过程反馈。</p>
+      </section>
+      <aside>
+        <h2>开课条件</h2>
+        <dl>
+          <dt>对象</dt><dd>12–15 岁，能用浏览器和表格软件，无需 Python 基础。</dd>
+          <dt>课时</dt><dd>4 次，每次 90 分钟；另需两次约 <span class="keep">20 分钟</span>的课外观察。</dd>
+          <dt>材料</dt><dd>可联网电脑、记录工具和可安全开展观察的场地。</dd>
+        </dl>
+      </aside>
+    </div>
+    <section class="syllabus">
+      <h2>课时、练习与交付</h2>
+      <table>
+        <thead><tr><th scope="col">课次</th><th scope="col">课堂任务</th><th scope="col">带走的成果</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">01 选题</th><td>把一个校园现象改写成可观察的问题，定义点位、时间与单位。</td><td>问题陈述、分组观察计划。</td></tr>
+          <tr><th scope="row">02 记录</th><td>整理两次观察的数据，区分缺项与真实的 0，保留异常说明。</td><td>带单位的 CSV 数据表。</td></tr>
+          <tr><th scope="row">03 成图</th><td>用一致尺度比较两组记录，为变化标注时间和可能的原因。</td><td>一张带标题和图例的图表。</td></tr>
+          <tr><th scope="row">04 讲述</th><td>互评图表与证据，修改说明并介绍下一步可以怎样验证。</td><td>一页报告及修改记录。</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="closing"><h2>选课前确认</h2><p>课程提供模板和教师反馈，作品完成度取决于出勤与现场观察。校方需确认采集范围与隐私要求，作品展示另行征得同意。</p></section>
+  </div>
+  <footer><span>澄序技术 · 企业服务与教育样张 / 虚构示例</span><span>03 / 03</span></footer>
+</article>
+</main>
+</body>
+</html>

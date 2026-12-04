@@ -1,0 +1,46 @@
+@page { size: A4; margin: 0; }
+:root {
+  --ink: #172f2f;
+  --teal: #20585a;
+  --paper: #f7f5ef;
+  --rule: #b6c5bf;
+  --body: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --display: Georgia, "Songti SC", "SimSun", serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--body);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+* { box-sizing: border-box; }
+body, h1, h2, p, dl, dd, figure, ol { margin: 0; }
+.sheet {
+  width: 210mm;
+  min-height: 296.8mm;
+  break-after: page;
+  overflow-wrap: normal;
+  line-break: strict;
+}
+.sheet:last-child { break-after: auto; }
+h1, h2 { font-family: var(--display); }
+.keep { white-space: nowrap; }
+.running, .sheet footer { display: flex; justify-content: space-between; gap: 4mm; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { text-align: left; vertical-align: top; }
+.capture { position: relative; align-self: start; }
+.capture img { display: block; width: 100%; height: auto; }
+.marker {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 5mm;
+  height: 5mm;
+  line-height: 1;
+  background: var(--teal);
+  color: white;
+  border-radius: 100%;
+  font-weight: bold;
+  transform: translate(-50%, -50%);
+}
+.marker-one { top: 51%; left: 22%; }
+.marker-two { top: 84%; left: 73%; }
