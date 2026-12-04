@@ -1,13 +1,13 @@
 # Apply an Existing Product Design System
 
-Use this mode when the project already has a design system, such as `design/DESIGN.md` and `design/tokens/*`, and the user asks to design, implement, optimize, or modify product UI.
+Use this mode when [system selection](../core/system-selection.md) identifies an applicable project or shared design system for product UI.
 
 In this mode, the design system is the source of truth. Do **not** invent a new visual direction, palette, spacing rhythm, component style, or interaction language unless the user explicitly asks to evolve the design system.
 
 Before changing UI, do this:
 
-1. Read `design/DESIGN.md`.
-2. Read available token files, preferring `design/tokens/tokens.ts`, `design/tokens/tokens.css`, or `design/tokens/tokens.json`.
+1. Read the selected system's design entry and applicable rules. Use the project's actual paths and file naming.
+2. Read relevant tokens or themes as referenced by the system. Common locations include `design/tokens/tokens.ts`, `design/tokens/tokens.css` and `design/tokens/tokens.json`.
 3. Inspect existing design-system components if present, such as `src/components/design-system/*`.
 4. Inspect the target screen/component and nearby UI that already follows the system.
 5. Identify which design-system rules apply: color roles, type scale, spacing, radius, shadow, density, motion, touch targets, and platform constraints.
@@ -30,7 +30,7 @@ Verification in this mode:
 ## Choose the depth
 
 - **Tiny edit** (copy, spacing, existing color or state): inspect the target, nearest pattern and relevant token or rule. Keep the edit local.
-- **Screen-level edit**: read the full design intent and relevant tokens, route and nearby UI. Prioritize information architecture, layout, component hierarchy, states, color, then motion. Preserve data flow, routes and accessibility semantics. Check focus, pressed, disabled, loading and error states as applicable.
+- **Screen-level edit**: read the applicable design intent and relevant tokens, route and nearby UI. Prioritize information architecture, layout, component hierarchy, states, color, then motion. Preserve data flow, routes and accessibility semantics. Check focus, pressed, disabled, loading and error states as applicable.
 - **System evolution**: follow [creation and refinement](ui-system.md) when changing the intended direction, tokens, DESIGN.md, showcase or reusable patterns. Keep legacy migrations incremental and confirm promotion of local exceptions.
 
 Report what changed and the checks actually run. For touch-first or embedded products, preserve the local interaction model, avoid hover-only interaction and keep core targets at least 44px.

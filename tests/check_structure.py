@@ -1,6 +1,8 @@
-"""Check the entry point and local Markdown references with Python 3."""
+"""Check the skill entry, Markdown references and public registry with Python 3."""
 
+import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -20,6 +22,7 @@ if not description or not 1 <= len(description[1]) <= 1024:
     errors.append("SKILL.md: description missing or outside the metadata limit")
 
 routes = [
+    "core/system-selection.md",
     "disciplines/ui-apply.md",
     "disciplines/ui-system.md",
     "disciplines/ui-ux.md",
@@ -32,6 +35,48 @@ routes = [
 for route in routes:
     if f"]({route})" not in entry:
         errors.append(f"SKILL.md: missing route to {route}")
+
+example = ROOT / "shared-design-systems.example.json"
+private_registry = "shared-design-systems.local.json"
+try:
+    shared_systems = json.loads(example.read_text(encoding="utf-8"))
+    if not isinstance(shared_systems, list) or not shared_systems:
+        raise ValueError("expected a nonempty array of shared systems")
+    ids = set()
+    for system in shared_systems:
+        for key in ("id", "name", "description", "repository", "status"):
+            if not isinstance(system[key], str) or not system[key].strip():
+                raise ValueError(f"expected a nonempty string for {key}")
+        for key in ("brands", "businesses", "scenarios"):
+            if not isinstance(system[key], list) or not system[key] or not all(
+                isinstance(value, str) and value.strip() for value in system[key]
+            ):
+                raise ValueError(f"expected nonempty strings in {key}")
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", system["id"]) or system["id"] in ids:
+            raise ValueError("expected unique lowercase IDs")
+        ids.add(system["id"])
+        repository = system["repository"]
+        if not Path(repository).is_absolute() and not repository.startswith("~/"):
+            raise ValueError("expected an absolute or home-relative repository")
+        if system["status"] not in {"ready", "pending"}:
+            raise ValueError("expected status ready or pending")
+        if system["entry"] is None and system["status"] == "pending":
+            continue
+        entry_path = Path(system["entry"])
+        if not entry_path.parts or entry_path.is_absolute() or ".." in entry_path.parts:
+            raise ValueError("expected a repository-relative entry")
+except (KeyError, OSError, TypeError, ValueError) as error:
+    errors.append(f"{example.name}: {error}")
+
+if (ROOT / ".git").exists():
+    for args, message in (
+        (["check-ignore", "--no-index", "-q", "--", private_registry], "must be ignored"),
+        (["ls-files", "--error-unmatch", "--", private_registry], "must remain untracked"),
+    ):
+        result = subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True)
+        expected = 0 if args[0] == "check-ignore" else 1
+        if result.returncode != expected:
+            errors.append(f"{private_registry}: {message}")
 
 link_pattern = re.compile(r"\[[^\]\n]+\]\(([^)\s]+)\)")
 documents = sorted(ROOT.rglob("*.md"))
@@ -49,6 +94,7 @@ for document in documents:
 if errors:
     sys.exit("\n".join(errors))
 print(
-    f"OK: skill metadata, {len(routes)} routes, and {number_of_links} local links "
+    f"OK: skill metadata, registry example and privacy, {len(routes)} routes, "
+    f"and {number_of_links} local links "
     f"across {len(documents)} Markdown files. SKILL.md: {len(entry.splitlines())} lines."
 )

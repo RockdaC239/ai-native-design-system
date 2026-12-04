@@ -1,0 +1,13 @@
+[
+  {
+    "id": "example-studio",
+    "name": "Example Studio",
+    "description": "Shared identity and templates used by the studio's products.",
+    "repository": "~/projects/example-studio-design",
+    "entry": "guidelines/brand.md",
+    "brands": ["Example Studio"],
+    "businesses": ["Example Products"],
+    "scenarios": ["Product UI across the studio's apps", "Product brochures and casebooks (PDF)"],
+    "status": "ready"
+  }
+]

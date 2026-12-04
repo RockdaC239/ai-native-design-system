@@ -7,13 +7,17 @@ description: Use when designing or auditing product UI/UX and frontend visuals, 
 
 Use one entry point for visual design, product design systems and their evolution. Select guidance by the task, audience and delivery medium. Respect approved project and brand decisions within their scope.
 
+## Select design sources
+
+Before designing or applying a system, use [design system discovery and selection](core/system-selection.md). Identify the intended project, brand and deliverable. Honor explicit selection, then resolve project or shared rules within their scope. Briefly state the applicable sources and their responsibilities before design begins. For a knowledge-only task, follow the evolution route directly.
+
 ## Route the task
 
 Open only the matching files and the supporting references needed by that task. Resolve these paths relative to this skill.
 
 | User intent | Load |
 | --- | --- |
-| Apply an existing product design system, including a local UI change | [Apply an existing design system](disciplines/ui-apply.md). |
+| Apply a selected design system to product UI, including a local UI change | [Apply an existing design system](disciplines/ui-apply.md). |
 | Create, audit, refine or explore a product design system | [Design system workflow](disciplines/ui-system.md) and the [design process](core/design-process.md) for a complete new direction. |
 | Design a product interface, UX flow or frontend visual | [Product UI/UX](disciplines/ui-ux.md). Add the applicable system workflow and load the [design process](core/design-process.md) for a complete new design. |
 | Paginated brochure, casebook, catalog, handbook or report | [Editorial design](disciplines/editorial.md) and the [design process](core/design-process.md) for complete work. Add [Marketing design](disciplines/marketing.md) for a commercial objective. |

@@ -26,6 +26,23 @@ git clone https://github.com/RockdaC239/ai-native-design-system.git ~/.codex/ski
 
 对完整材料，附上现有品牌规范、原始文案、可发布截图或图片、可引用的证据、目标读者、发布渠道和预期行动。对局部修改，给出范围和已有依据即可。
 
+## 发现和选择设计系统
+
+| 类型 | 归属与发现方式 |
+| --- | --- |
+| 项目级 | 随产品或项目维护。Skill 在任务所属项目中查找 DESIGN.md、design.md、Tokens、Showcase 和其他设计规范，沿用项目约定。 |
+| 共享 | 在独立仓库维护，可供多个业务使用。通过本地注册表声明适用品牌、业务和场景，场景可覆盖产品 UI 或商业物料。 |
+
+在 Skill 目录里复制注册示例，再把占位内容换成自己的共享系统：
+
+```bash
+cp -n shared-design-systems.example.json shared-design-systems.local.json
+```
+
+每项填写唯一 ID、名称、用途、本地仓库路径、仓库内的规范入口，以及适用品牌、业务和场景。建设中的系统可以设置 `"status": "pending"` 和 `"entry": null`。正式规范获批后，填写入口并改为 `ready`。真实配置由 Git 忽略，公开仓库只提供示例与读取说明。项目级系统直接发现，无需注册。
+
+显式指定优先，例如「使用共享系统 `example-studio` 做这个案例册」。自动匹配以交付物的归属、品牌和媒介为依据。即便在产品代码仓库里，制作跨业务案例册也会查找适用的共享规范。Skill 会在设计前说明每个选中系统约束的部分。明确的匹配直接使用，规则冲突或无法可靠判断时再确认。没有可用规范时，进入原有的视觉方向探索流程。[完整规则和字段说明](core/system-selection.md)
+
 ## 产品设计系统
 
 - **Concept Mode** 适用于从想法或视觉参考探索方向，按需交付草稿或样张。
@@ -42,6 +59,7 @@ git clone https://github.com/RockdaC239/ai-native-design-system.git ~/.codex/ski
 | 路径 | 用途 |
 | --- | --- |
 | [SKILL.md](SKILL.md) | 任务入口和按需路由 |
+| [系统选择](core/system-selection.md)、[注册示例](shared-design-systems.example.json) | 项目发现、共享绑定和作用范围 |
 | [通用设计流程](core/design-process.md) | 简报、艺术指导、设计研究和设计审查 |
 | [UI 应用](disciplines/ui-apply.md)、[系统创建](disciplines/ui-system.md)、[DESIGN.md 示例](references/DESIGN-md-example.md) | 保留的产品设计系统工作流与示例 |
 | [编辑设计](disciplines/editorial.md)、[营销设计](disciplines/marketing.md)、[商业简报模板](templates/commercial-brief.md) | 商业物料制作与验收 |
@@ -49,6 +67,6 @@ git clone https://github.com/RockdaC239/ai-native-design-system.git ~/.codex/ski
 | [知识演进](evolution/workflow.md)、[知识登记册](knowledge/register.md)、[知识记录模板](templates/knowledge-change.md) | 反馈归属、蒸馏、验证、授权与版本记录 |
 | [验证场景](tests/scenarios.md)、[版本记录](CHANGELOG.md) | 回归方法与升级内容 |
 
-运行 `python3 tests/check_structure.py` 检查入口结构、路由和文件链接。行为验证按场景记录实际加载、输出和限制。
+运行 `python3 tests/check_structure.py` 检查入口结构、路由、文件链接、注册示例及 Git 忽略规则。行为验证按场景记录实际加载、输出和限制。
 
 [MIT License](LICENSE)
