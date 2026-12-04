@@ -1,71 +1,54 @@
-<p align="center">
-  <img src="./assets/readme/hero.svg" width="100%" alt="AI Native Design System：把视觉意图写进 DESIGN.md，用 tokens 固定数值，用 showcase 展示效果，再应用到产品界面">
-</p>
-
 # AI Native Design System
 
-一个 Codex skill，帮助你从视觉参考或现有产品界面出发，建立能被人和 AI 持续使用的设计系统；已有设计系统时，也能按它修改页面，减少风格漂移。
+一个面向 Codex 的 AI 原生设计 Skill。用同一个 `$ai-native-design-system` 处理产品 UI、UX 与前端视觉、设计系统、出版物和营销物料。品牌视觉与演示设计有基础工作流。Skill 根据交付目标加载相关模块。
 
-## 它如何工作
+## 安装与更新
 
-**视觉意图 → 设计规则 → 可见样张 → 产品界面**
-
-- `DESIGN.md` 记录产品气质、版式原则、组件规范与 AI 生成规则。
-- `tokens` 固定颜色、字体、间距、圆角和动效等具体值。
-- `showcase` 展示组件与状态，让规则有可检查的视觉结果。
-
-这三个部分是创建或整理设计系统时的默认交付物；组件库只有在你明确需要可复用的工程组件时才创建。一个页面的小调整也可以只改目标页面，不必重建整套系统。
-
-## 开始使用
-
-将仓库安装到 Codex 的全局 skills 目录：
+首次安装：
 
 ```bash
 git clone https://github.com/RockdaC239/ai-native-design-system.git ~/.codex/skills/ai-native-design-system
 ```
 
-安装后告诉 Codex 当前阶段、项目路径和目标。也可以先给参考图，暂时不提供项目：
+通过 Git 安装过的版本可执行 `git -C ~/.codex/skills/ai-native-design-system pull --ff-only`。通过安装器或复制得到的版本，用原安装方式重新安装新版目录。项目需提供源码或素材时，在 Codex 中打开项目，或在请求里提供路径。
 
-> 使用 `$ai-native-design-system`。我只有几张界面参考图，还没有代码项目。请先分析适合的视觉方向。
+## 使用示例
 
-> 使用 `$ai-native-design-system`。请查看这个前端项目的现有 UI，为它创建 `design/DESIGN.md`、tokens 和 showcase。
-
-> 使用 `$ai-native-design-system`。项目里已有 `design/DESIGN.md` 和 tokens，请按现有设计系统优化设置页。
-
-如果目标技能目录已存在，在目录内运行 `git pull --ff-only` 更新即可。
-
-## 选择工作方式
-
-| 当前情况 | 技能会做什么 |
+| 任务 | 可以直接这样说 |
 | --- | --- |
-| 只有想法或参考图 | 分析产品、受众和视觉方向；按要求产出草稿，不强行检查代码 |
-| 已有项目，需要设计系统 | 读取必要的页面和样式，确认视觉方向，再建立规则、数值和样张 |
-| 已有设计系统，需要改页面 | 先读现有 `DESIGN.md` 与 tokens，沿用既定方向修改目标界面 |
+| 应用既有 UI 系统 | 使用 `$ai-native-design-system`，按项目的 DESIGN.md 和 tokens 调整设置页列表行间距。 |
+| 从参考创建系统 | 使用 `$ai-native-design-system`，根据这些参考为平板课堂设计一套系统。我需要 DESIGN.md、tokens 和组件 Showcase。 |
+| 企业产品案例册 | 使用 `$ai-native-design-system`，为评估企业知识库的 IT 负责人做案例册。使用我提供的截图和访谈，标记未验证的结果。按桌面 PDF 交付并逐页审稿。 |
+| 教育产品宣传册 | 使用 `$ai-native-design-system`，根据课程大纲和真实作品做家长看的手机宣传册，解释孩子在课上做什么、课程适用人群和体验课预约方式。 |
+| 品牌或演示设计 | 使用 `$ai-native-design-system`，基于已有品牌规范为这场 12 分钟提案做演示稿，并检查投屏字号。 |
+| 吸收外部方法 | 使用 `$ai-native-design-system`，读这个外部 Skill，提炼适合商业物料的排版技巧。记录来源、许可证、使用边界和试验方案。请先作为候选。 |
+| 保存设计反馈 | 使用 `$ai-native-design-system`，记录我对这份案例册图文节奏的反馈，仅用于当前项目。 |
 
-默认的设计系统目录如下；具体项目可沿用自己的约定：
+对完整材料，附上现有品牌规范、原始文案、可发布截图或图片、可引用的证据、目标读者、发布渠道和预期行动。对局部修改，给出范围和已有依据即可。
 
-```text
-design/
-├── DESIGN.md
-├── tokens/
-│   ├── tokens.ts
-│   ├── tokens.json
-│   └── tokens.css
-└── showcase/
-    └── index.html
-```
+## 产品设计系统
 
-浏览器视觉检查是可选步骤。如果你需要桌面和移动端截图验收，请在请求中说明“做视觉 QA”。
+- **Concept Mode** 适用于从想法或视觉参考探索方向，按需交付草稿或样张。
+- **Project Mode** 适用于在已有项目中创建、完善或应用系统，沿用项目的框架与惯例。
+- `DESIGN.md` 记录视觉意图、使用规则和生成边界。Tokens 管理具体数值。Showcase 提供组件形态、状态和数值的视觉验证。工程组件库按需建立。
+- 局部修改优先复用既有规则。值得推广的变化由用户确认后同步到对应的 token、文档和样张。遗留界面可逐步迁移。
 
-## 仓库内容
+## 商业物料
 
-| 文件 | 用途 |
+营销设计先明确读者和决策阶段，建立主张与证据清单。编辑设计把内容组织成逐页阅读路径，校对中英文排版、图文关系与页面节奏。完整交付默认检查最终导出的每一页、全部页面缩略图和约定的阅读场景。印刷按供应商规范检验。
+
+## 仓库导航
+
+| 路径 | 用途 |
 | --- | --- |
-| [SKILL.md](SKILL.md) | 完整的工作模式、流程与验证要求 |
-| [DESIGN.md 示例](references/DESIGN-md-example.md) | 设计意图文档的结构参考 |
+| [SKILL.md](SKILL.md) | 任务入口和按需路由 |
+| [通用设计流程](core/design-process.md) | 简报、艺术指导、设计研究和设计审查 |
+| [UI 应用](disciplines/ui-apply.md)、[系统创建](disciplines/ui-system.md)、[DESIGN.md 示例](references/DESIGN-md-example.md) | 保留的产品设计系统工作流与示例 |
+| [编辑设计](disciplines/editorial.md)、[营销设计](disciplines/marketing.md)、[商业简报模板](templates/commercial-brief.md) | 商业物料制作与验收 |
+| [反模式库](knowledge/anti-patterns.md)、[设计研究索引](references/design-research.md) | 按需打开的诊断与参考 |
+| [知识演进](evolution/workflow.md)、[知识登记册](knowledge/register.md)、[知识记录模板](templates/knowledge-change.md) | 反馈归属、蒸馏、验证、授权与版本记录 |
+| [验证场景](tests/scenarios.md)、[版本记录](CHANGELOG.md) | 回归方法与升级内容 |
 
-这是设计系统工作流程，不自带一套适用于所有产品的视觉主题。项目自己的 `DESIGN.md`、tokens 和 showcase 才是该项目的设计依据。
+运行 `python3 tests/check_structure.py` 检查入口结构、路由和文件链接。行为验证按场景记录实际加载、输出和限制。
 
-## License
-
-[MIT](LICENSE)
+[MIT License](LICENSE)
