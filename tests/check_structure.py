@@ -22,6 +22,7 @@ if not description or not 1 <= len(description[1]) <= 1024:
     errors.append("SKILL.md: description missing or outside the metadata limit")
 
 routes = [
+    "core/asset-governance.md",
     "core/system-selection.md",
     "disciplines/ui-apply.md",
     "disciplines/ui-system.md",
@@ -35,6 +36,20 @@ routes = [
 for route in routes:
     if f"]({route})" not in entry:
         errors.append(f"SKILL.md: missing route to {route}")
+
+for route in (
+    "core/system-selection.md",
+    "core/design-process.md",
+    "disciplines/ui-system.md",
+    "disciplines/ui-apply.md",
+    "evolution/workflow.md",
+):
+    document = ROOT / route
+    governance_link = "../core/asset-governance.md"
+    if document.parent == ROOT / "core":
+        governance_link = "asset-governance.md"
+    if f"]({governance_link})" not in document.read_text(encoding="utf-8"):
+        errors.append(f"{route}: missing asset governance handoff")
 
 example = ROOT / "shared-design-systems.example.json"
 private_registry = "shared-design-systems.local.json"
@@ -95,6 +110,6 @@ if errors:
     sys.exit("\n".join(errors))
 print(
     f"OK: skill metadata, registry example and privacy, {len(routes)} routes, "
-    f"and {number_of_links} local links "
+    f"5 governance handoffs, and {number_of_links} local links "
     f"across {len(documents)} Markdown files. SKILL.md: {len(entry.splitlines())} lines."
 )

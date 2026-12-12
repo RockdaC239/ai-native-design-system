@@ -44,4 +44,4 @@ For each reference, record an observable decision, the problem it solves, the pr
 
 Inspect rendered work at intended sizes. Review reading order, typography, color, alignment, whitespace, density, rhythm, images, accessibility where applicable, brand coherence and commercial fit. For content with claims, check the relationship between copy and evidence. Fix defects and re-render affected outputs. Review the sequence again after changes that alter pagination or layout.
 
-Keep durable decisions in the project. Record the date, scope, decision, rationale, evidence, trade-off and review trigger. Use approved project design sources such as `DESIGN.md`, tokens, brand guidelines or publication layout specifications as applicable.
+Before saving sources, renders, exports or review notes, check the destination under [asset governance](asset-governance.md). Keep durable project decisions in the owning project. Record the date, scope, decision, rationale, evidence, trade-off and review trigger. Use approved project design sources such as `DESIGN.md`, tokens, brand guidelines or publication layout specifications as applicable.

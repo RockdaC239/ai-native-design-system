@@ -64,6 +64,7 @@ cp -n shared-design-systems.example.json shared-design-systems.local.json
 | --- | --- |
 | [SKILL.md](SKILL.md) | 任务入口和按需路由 |
 | [系统选择](core/system-selection.md)、[注册示例](shared-design-systems.example.json) | 项目发现、共享绑定和作用范围 |
+| [资产治理](core/asset-governance.md) | 三层资产归属、使用／建设／演进模式、跨仓库写入与知识晋升 |
 | [通用设计流程](core/design-process.md) | 简报、艺术指导、设计研究和设计审查 |
 | [UI 应用](disciplines/ui-apply.md)、[系统创建](disciplines/ui-system.md)、[DESIGN.md 示例](references/DESIGN-md-example.md) | 保留的产品设计系统工作流与示例 |
 | [编辑设计](disciplines/editorial.md)、[营销设计](disciplines/marketing.md)、[商业简报模板](templates/commercial-brief.md) | 商业物料制作与验收 |

@@ -1,6 +1,6 @@
 # Create or Refine a Product Design System
 
-Tokens lock concrete values. `DESIGN.md` expresses intent, constraints and generation guidance. Showcase makes the rules visible in components and states. The project retains ownership of all three.
+Tokens lock concrete values. `DESIGN.md` expresses intent, constraints and generation guidance. Showcase makes the rules visible in components and states. The system owner retains ownership of all three. Use [asset governance](../core/asset-governance.md) before editing sources or choosing sample and test assets. A shared system must be usable without access to any consuming project.
 
 ## Context Modes
 
@@ -219,16 +219,7 @@ To avoid visual noise (such as "Double-Carding" or nested shadow/border noise) i
 
 ### 9. Iterate With Taste Feedback & Sync Trigger
 
-When the user critiques the showcase and you finish the visual/code optimization, you **MUST proactively ask the user** whether they want to synchronize and upgrade these adjustments back to the design system's source of truth:
-
-- Concrete values go to tokens.
-- Aesthetic rationale and generation rules go to `DESIGN.md`.
-- Visual proof goes to the showcase.
-- Component-library behavior goes to reusable frontend components only when a component library exists or the user asks to create one.
-
-Never silently synchronize design source-of-truth files without explicit user confirmation, but always proactively suggest the sync checklist at the end of your execution turn to ensure two-way alignment.
-
-Keep project-specific preferences in the project files, not in this skill.
+Save showcase feedback and local decisions with the owning project. Within authorized system maintenance, route confirmed concrete values to tokens, aesthetic rationale to `DESIGN.md`, visual proof to Showcase, and reusable behavior to the component library when in scope. Get explicit confirmation before syncing new decisions to source-of-truth files. For project-derived changes to a shared system, use the [evolution workflow](../evolution/workflow.md) before proposing adoption. Offer synchronization only when the observed change warrants a reusable rule.
 
 ### 10. Verify
 

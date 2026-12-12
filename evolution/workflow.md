@@ -1,6 +1,10 @@
 # Knowledge Distillation and Taste Feedback
 
-Use when the owner asks to absorb an external source or capture reusable feedback. Apply ordinary edits locally. Keep sensitive materials and personal notes in authorized private records.
+Use when the owner asks to absorb an external source or capture reusable feedback. Save ordinary project feedback in the owning project under its review notes or decision log. Keep sensitive materials and personal notes in authorized private records.
+
+## Promote a lesson from project practice
+
+Apply [asset governance and its six adoption checks](../core/asset-governance.md). Extract the problem and outcome, abstract the reusable lesson, and choose its owning layer. Keep source artifacts and local exceptions in the project. Use the existing candidate, validation and adoption steps below with an authorized staging location. Record the evidence and ask the destination owner to confirm the exact proposal before writing active guidance. A candidate that fails a check stays staged, is revised, or is rejected. A project-only lesson stays in the project.
 
 ## Distill external knowledge
 
@@ -21,7 +25,7 @@ Capture the artifact and version, specific area, user's words, observable sympto
 | --- | --- |
 | General design principle | Knowledge candidate, then core or relevant discipline after validation and authorization. |
 | Owner's enduring aesthetic preference | Owner-approved preference note with contexts and exceptions. Use the private location chosen for the owner; publish only with permission. |
-| Brand requirement | That brand's approved guidelines and assets. |
+| Brand requirement | Staged candidate until approved. Record adopted guidance in that brand's authorized guidelines and assets. |
 | Project-specific decision | Project brief or decision log, approved DESIGN.md, token, Showcase or layout specification as applicable. |
 | Single change | Current request or review notes. |
 

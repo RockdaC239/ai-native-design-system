@@ -1,6 +1,6 @@
 # Discover and Select Design Systems
 
-Use this before designing or applying a system. Establish the deliverable, owning project, brand, business and medium from the request and available context. A project that supplies subject matter or screenshots may differ from the owner of the deliverable.
+Use this before designing or applying a system. Start with [asset governance](asset-governance.md) to identify the owning project and mode. Establish the deliverable, owning project, brand, business and medium from the request and available context. A project that supplies subject matter or screenshots may differ from the owner of the deliverable.
 
 - **Project Design System.** Lives in a product or project repository and evolves with it. Discover it in that repository.
 - **Shared Design System.** Lives in an independent repository with its own lifecycle. Its declared scope can cover multiple products' UI, commercial materials, or other media.
@@ -34,4 +34,4 @@ After shortlisting a shared candidate, check its repository directory. A missing
 
 When the registry is unreadable or malformed, identify the problem if shared selection is relevant. Treat an invalid record or duplicate ID as unavailable, while continuing with unambiguous valid records if the file parses. During an authorized registry update, set `entry` and `status` once the source owner approves the official entry. Keep the registry read-only during selection. Follow any version or update policy the source repository declares.
 
-Apply systems within their declared scope. Keep durable changes with their owner. Get authorization before syncing project or shared source files. Generalizable design methods still follow the [knowledge evolution workflow](../evolution/workflow.md).
+Treat selected systems and the registry as read-only during consumption. Selection establishes which rules apply. Before applying a ready shared entry, check that the materials needed for the task resolve without relying on any business repository. Report a business-file dependency as an unavailable part of the system and resolve its impact on the deliverable. Follow asset governance before writing through a binding or syncing source files.

@@ -1,6 +1,6 @@
 # Apply an Existing Product Design System
 
-Use this mode when [system selection](../core/system-selection.md) identifies an applicable project or shared design system for product UI.
+Use this application workflow when [system selection](../core/system-selection.md) identifies an applicable project or shared design system for product UI. Check writes against [asset governance](../core/asset-governance.md).
 
 In this mode, the design system is the source of truth. Do **not** invent a new visual direction, palette, spacing rhythm, component style, or interaction language unless the user explicitly asks to evolve the design system.
 
@@ -19,7 +19,7 @@ When implementing UI:
 - Keep component behavior aligned with the product surface, such as touch-first tablet, mobile, dashboard, or courseware.
 - Preserve existing design-system source files unless the user explicitly asks to update them.
 - If a needed pattern is missing from the design system, either keep it as a local product-specific exception or ask whether to extend the design system.
-- If a local UI improvement reveals a reusable rule, proactively ask at the end whether to sync it back into `DESIGN.md`, tokens, showcase, or component-library code.
+- Record local improvements with the project. When the user wants to promote a lesson to a shared system, use the [evolution workflow](../evolution/workflow.md).
 
 Verification in this mode:
 

@@ -1,11 +1,15 @@
 ---
 name: ai-native-design-system
-description: Use when designing or auditing product UI/UX and frontend visuals, building or applying DESIGN.md, design tokens and showcases, designing brand visuals, brochures, casebooks, catalogs, reports, marketing collateral or presentation layouts, or integrating design knowledge and aesthetic feedback into this skill.
+description: Use when designing or auditing product UI/UX and frontend visuals, building or applying DESIGN.md, design tokens and showcases, designing brand visuals, brochures, casebooks, catalogs, reports, marketing collateral or presentation layouts, governing design assets across projects, or integrating design knowledge and aesthetic feedback into this skill.
 ---
 
 # AI Native Design System
 
 Use one entry point for visual design, product design systems and their evolution. Select guidance by the task, audience and delivery medium. Respect approved project and brand decisions within their scope.
+
+## Establish asset ownership and authority
+
+At intake, read [Design Asset Governance](core/asset-governance.md) and identify the owner, write scope and mode for each action. Consumption Mode is the default and shared sources are read-only. Construction Mode requires a request to build or maintain the target system. Evolution Mode routes reusable candidates through validation and owner confirmation. Business assets and feedback belong to the owning project. Verify scope before any cross-repository write, including generated output.
 
 ## Select design sources
 
@@ -33,7 +37,7 @@ Combine modules by responsibility. Marketing governs claims and persuasion. The 
 - **Local change.** Inspect the affected material and relevant local rules. Preserve approved direction and surrounding behavior. Make the scoped change and run the smallest useful check.
 - **Full visual design.** Identify audience, intent, medium and constraints. Gather source material, structure content, edit the copy, analyze professional references as needed, choose an art direction, establish rules, compose, produce, render, review and revise. Choose tools that suit the medium and handoff.
 - **Product design system.** Choose Concept Mode or Project Mode. Keep design intent in `DESIGN.md`, concrete values in tokens and visual proof in Showcase. Keep approved changes synchronized within their authorized scope.
-- **Knowledge change.** Keep candidates and local feedback scoped until validated. Obtain owner authorization before publishing important enduring rules.
+- **Knowledge change.** Keep project feedback local and use the evolution workflow to validate and obtain destination-owner approval for project-derived guidance.
 
 ## Completion
 
