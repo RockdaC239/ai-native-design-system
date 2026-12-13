@@ -1,6 +1,6 @@
 # Create or Refine a Product Design System
 
-Tokens lock concrete values. `DESIGN.md` expresses intent, constraints and generation guidance. Showcase makes the rules visible in components and states. The system owner retains ownership of all three. Use [asset governance](../core/asset-governance.md) before editing sources or choosing sample and test assets. A shared system must be usable without access to any consuming project.
+Use this workflow for a product UI system or the UI portion of a Hybrid system. Follow [asset governance](../core/asset-governance.md) and the [Showcase workflow](../core/showcase.md) for ownership, staging, synchronization, delivery and review. This module covers UI specification, tokens, component examples and product-surface checks.
 
 ## Context Modes
 
@@ -36,16 +36,6 @@ Do not separately ask for primary interaction mode. Infer it from the product su
 - Website and dashboard imply mouse/keyboard with responsive touch support.
 - TV implies remote-control or focus-navigation constraints.
 - Existing project docs and runtime constraints override generic assumptions.
-
-Do not ask which showcase shape to create by default. The default showcase is a **component foundation showcase**: a polished visual canvas that demonstrates components, states, density, and token usage. Adapt its canvas to the product surface:
-
-- Website: web component foundation canvas.
-- SaaS/admin: dashboard component foundation canvas.
-- Mobile app: mobile app component foundation canvas.
-- Tablet app: tablet app component foundation canvas.
-- Game/courseware: interactive stage component foundation canvas.
-
-Other showcase formats are supported only when the user explicitly asks, such as official website showcase, real framework component implementation showcase, or design-guidelines/documentation portal.
 
 ### 2. Visual Direction
 
@@ -94,7 +84,7 @@ Migrate legacy screens incrementally. Apply the system to new or edited surfaces
 
 ### 4. Define The Architecture
 
-Use this default structure unless the project already has a better convention:
+For a standalone UI system, use this default structure unless the project already has a better convention:
 
 ```text
 design/
@@ -108,6 +98,8 @@ design/
 ```
 
 Place project-specific decisions in the project, not in this skill. If the project needs reference files, put them under the project such as `design/references/` or `design/decisions/`.
+
+For the UI portion of a Hybrid system, follow the parent system's specification, token and preview layout. Reuse its canonical values and add only UI-specific rules and token extensions. Place UI proofs in the Hybrid Showcase's UI area or link to them from that area.
 
 ### 5. Write Tokens
 
@@ -158,53 +150,27 @@ Do not create `design-system/components.md` by default. Put essential component 
 
 If the user asks to build a component library, create framework-native reusable components that match the design system, such as React/Vue/Svelte components in the project's existing component location.
 
-### 8. Build A Showcase
+### 8. Build a UI Showcase
 
-The showcase should be a polished visual proof, not a long document.
+Start with a **Component Foundation Showcase**. In a standalone UI system, use `design/showcase/index.html` or the established project path. Choose its canvas from the product surface without a separate format decision. Use a tablet app canvas for a tablet product, a touch-first mobile canvas for a phone product, a desktop or dashboard canvas for desktop workflows, or an interactive stage for a game or courseware. A website can use a web canvas.
 
-Default to a standalone HTML showcase:
-
-```text
-design/showcase/index.html
-```
-
-Use a framework route or component showcase only when the user explicitly asks to integrate the showcase into the current frontend, or when the project already has an established design-system route that should be updated.
-
-Default showcase type:
-
-- Build a component foundation showcase by default.
-- Match the canvas to the product surface, such as tablet app, mobile app, dashboard, web, or game/courseware.
-- For tablet products, do not create a marketing website layout; use a tablet app canvas with component/state groupings.
-- For website products, a website-style showcase can be appropriate.
-- For documentation-heavy systems, create a guidelines/documentation portal only when requested.
-- For existing frontend projects, create real framework component implementation only when the user asks for a component library or integrated component showcase.
-
-If the user says the showcase shape feels wrong or they do not like the current showcase form, pause implementation and offer alternative presentation formats with short explanations:
+Use another form when requested, or update the established design-system route when the scope calls for it. If the existing form feels wrong to the user, recommend alternatives based on the product surface and confirm the form before rebuilding:
 
 - **Component Foundation Showcase**: default; compact canvas that displays components, states, density, and token usage.
 - **Product Surface Showcase**: a realistic app/screen sample for the product's primary device, such as tablet classroom, dashboard, mobile flow, or courseware stage.
 - **Official Website Showcase**: marketing/webpage-style presentation with nav, hero, sections, proof blocks, and CTA; use only for web or brand-site needs.
-- **Real Framework Component Showcase**: implemented in the project's frontend framework and importable component layer; use when building a component library.
+- **Real Framework Component Showcase**: implemented in the project's frontend framework and importable component layer. Use when a component library or integrated component examples are requested.
 - **Design Guidelines Portal**: documentation-heavy portal like a design system website; use when the user wants browsable rules and long-form guidance.
 - **Token Spec Preview**: token-first page showing palette, type, spacing, radius, shadows, motion, Do/Don't, and AI prompt examples.
 
-Recommend the best alternative based on product surface, but let the user choose before rebuilding the showcase.
-
-For the standalone HTML showcase:
-
-- It should work by opening the file directly when possible.
-- Prefer linking or embedding `design/tokens/tokens.css` so the showcase reflects real token values.
-- Keep CSS and markup self-contained enough that it can be reviewed before any frontend app exists.
-- Treat it as the bridge between `DESIGN.md` and future implementation.
-
-Rules:
+Link the project's effective token CSS, commonly `design/tokens/tokens.css`, for a standalone browser preview. Select examples that demonstrate the system's intended use:
 
 - Keep text minimal: short headings, labels, swatches, and component samples.
 - Avoid excessive nested containers.
-- Prefer one clear page rhythm: header, hero/sample area, component grid, token samples.
+- Let the product canvas guide the reading order. For a component gallery, a short header, representative surface, component groups and token samples can provide a clear progression.
 - Do not show long token values unless the user asks.
 - Do not use decorative gradients, blobs, or large illustrations unless the selected direction calls for them.
-- Demonstrate states: default, secondary, reward/success, danger, disabled, loading, input helper/error, cards, density, type, radius, shadow.
+- Demonstrate applicable variants and states (default, secondary, reward/success, danger, focus, pressed, disabled, loading, input helper/error), with feedback and motion. Include density, type, space, radius, shadow, layout, and correct and incorrect use where they clarify a decision. Use representative screens for responsive behavior and composite components.
 
 #### Showcase Nesting & Layout Rules
 
@@ -217,11 +183,11 @@ To avoid visual noise (such as "Double-Carding" or nested shadow/border noise) i
    - *Definition*: Components that already include their own background, border-radius, and shadow (e.g., Bento chat input areas, voice input popups, composite content panels).
    - *Showcase Rule*: Follow the "No Double-Shelling" principle; nesting inside other card containers with borders/shadows is strictly prohibited. These must be placed directly on the showcase default App Background Token. Only non-background, non-shadow, non-border layout containers (e.g., width-constrained or centered containers) are permitted for layout assistance.
 
-### 9. Iterate With Taste Feedback & Sync Trigger
+### 9. Synchronize UI assets
 
-Save showcase feedback and local decisions with the owning project. Within authorized system maintenance, route confirmed concrete values to tokens, aesthetic rationale to `DESIGN.md`, visual proof to Showcase, and reusable behavior to the component library when in scope. Get explicit confirmation before syncing new decisions to source-of-truth files. For project-derived changes to a shared system, use the [evolution workflow](../evolution/workflow.md) before proposing adoption. Offer synchronization only when the observed change warrants a reusable rule.
+Follow the common synchronization workflow. For approved changes in reusable component behavior, update the framework component and its examples together when both are in scope. Keep existing consumers on the incremental migration path.
 
-### 10. Verify
+### 10. Verify the UI system
 
 Run the project’s available non-visual checks before declaring completion.
 
@@ -249,11 +215,7 @@ Do a code-level visual risk review:
 - layout choices likely to clip text or controls
 - showcase nesting alignment (atomic controls sit on system-themed container backgrounds; self-contained components avoid double-carding without hardcoded colors)
 
-Visually inspect a new or substantially rebuilt showcase and full screen designs on the target surface by default. For local edits, follow the lightweight verification in [the apply workflow](ui-apply.md).
-
-- Open the rendered design and check the relevant viewport/device, layout and clipping, typography and colors, media, and representative interaction states.
-- Confirm that the showcase consumes the correct token values and visually demonstrates the rules in the project's design intent.
-- Report the scope of visual QA and any validation that could not run.
+Use the common rendered review and inspect UI samples on the relevant devices and viewport sizes. Check composition, clipping, typography, color, media and responsive reflow. Exercise applicable keyboard, touch or focus navigation, check feedback and reduced motion where relevant, and measure core touch controls. Compare represented values and component states with the current implementation and specification. For local UI edits, follow the lightweight verification in [the apply workflow](ui-apply.md).
 
 ## Output Summary
 

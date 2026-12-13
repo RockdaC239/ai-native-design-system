@@ -24,6 +24,7 @@ if not description or not 1 <= len(description[1]) <= 1024:
 routes = [
     "core/asset-governance.md",
     "core/system-selection.md",
+    "core/showcase.md",
     "disciplines/ui-apply.md",
     "disciplines/ui-system.md",
     "disciplines/ui-ux.md",
@@ -37,19 +38,36 @@ for route in routes:
     if f"]({route})" not in entry:
         errors.append(f"SKILL.md: missing route to {route}")
 
-for route in (
+governance_routes = (
     "core/system-selection.md",
     "core/design-process.md",
+    "core/showcase.md",
     "disciplines/ui-system.md",
     "disciplines/ui-apply.md",
     "evolution/workflow.md",
-):
+)
+for route in governance_routes:
     document = ROOT / route
+    if not document.is_file():
+        errors.append(f"{route}: missing workflow")
+        continue
     governance_link = "../core/asset-governance.md"
     if document.parent == ROOT / "core":
         governance_link = "asset-governance.md"
     if f"]({governance_link})" not in document.read_text(encoding="utf-8"):
         errors.append(f"{route}: missing asset governance handoff")
+
+showcase_routes = {
+    "core/design-process.md": "showcase.md",
+    "core/system-selection.md": "showcase.md",
+    "disciplines/ui-system.md": "../core/showcase.md",
+    "disciplines/brand.md": "../core/showcase.md",
+    "evolution/workflow.md": "../core/showcase.md",
+}
+for route, target in showcase_routes.items():
+    document = ROOT / route
+    if not document.is_file() or f"]({target})" not in document.read_text(encoding="utf-8"):
+        errors.append(f"{route}: missing Showcase workflow handoff")
 
 example = ROOT / "shared-design-systems.example.json"
 private_registry = "shared-design-systems.local.json"
@@ -110,6 +128,7 @@ if errors:
     sys.exit("\n".join(errors))
 print(
     f"OK: skill metadata, registry example and privacy, {len(routes)} routes, "
-    f"5 governance handoffs, and {number_of_links} local links "
+    f"{len(governance_routes)} governance handoffs, "
+    f"{len(showcase_routes)} Showcase handoffs, and {number_of_links} local links "
     f"across {len(documents)} Markdown files. SKILL.md: {len(entry.splitlines())} lines."
 )

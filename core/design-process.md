@@ -6,6 +6,8 @@ Use for complete visual direction or when a specific design problem needs these 
 
 State the audience, when they encounter the design and what they should understand or do next. Identify the medium, decision-makers, available assets, brand and accessibility constraints, and evidence gaps. Record assumptions that materially change the result.
 
+When building or evolving a design system, use the [Showcase workflow](showcase.md) to choose what reviewers need to see at the current stage. Plan representative visual proofs alongside the rules they demonstrate.
+
 ## Build hierarchy and art direction
 
 1. **Structure.** Sketch the whole page or screen before styling its parts. Rank content by reading or task order. Give each page, spread or screen a job. Plan what a reader learns on first glance, while scanning, and on closer reading. Resolve content structure before styling.

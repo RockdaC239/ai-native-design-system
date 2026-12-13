@@ -1,6 +1,6 @@
 # AI Native Design System
 
-一个面向 Codex 的 AI 原生设计 Skill。用同一个 `$ai-native-design-system` 处理产品 UI、UX 与前端视觉、设计系统、出版物和营销物料。品牌视觉与演示设计有基础工作流。Skill 根据交付目标加载相关模块。
+一个面向 Codex 的 AI 原生设计 Skill。用同一个 `$ai-native-design-system` 处理产品 UI/UX、品牌、出版物、营销物料和演示设计，建立适合产品、品牌或跨媒介使用的设计系统及可视化 Showcase。Skill 根据交付目标加载相关模块。
 
 ## 安装与更新
 
@@ -17,7 +17,9 @@ git clone https://github.com/RockdaC239/ai-native-design-system.git ~/.codex/ski
 | 任务 | 可以直接这样说 |
 | --- | --- |
 | 应用既有 UI 系统 | 使用 `$ai-native-design-system`，按项目的 DESIGN.md 和 tokens 调整设置页列表行间距。 |
-| 从参考创建系统 | 使用 `$ai-native-design-system`，根据这些参考为平板课堂设计一套系统。我需要 DESIGN.md、tokens 和组件 Showcase。 |
+| 从参考创建系统 | 使用 `$ai-native-design-system`，根据这些参考为平板课堂设计一套系统。 |
+| 建设品牌系统 | 使用 `$ai-native-design-system`，在指定仓库整理已确认的品牌设计语言，以数字品牌手册呈现品牌规则、印刷和数字应用样张。 |
+| 建设跨媒介系统 | 使用 `$ai-native-design-system`，在指定共享仓建设覆盖品牌、产品和报告的系统。用品牌样张、可交互组件、报告对页展示共同基础和各自规则。 |
 | 企业产品案例册 | 使用 `$ai-native-design-system`，为评估企业知识库的 IT 负责人做案例册。使用我提供的截图和访谈，标记未验证的结果。按桌面 PDF 交付并逐页审稿。 |
 | 教育产品宣传册 | 使用 `$ai-native-design-system`，根据课程大纲和真实作品做家长看的手机宣传册，解释孩子在课上做什么、课程适用人群和体验课预约方式。 |
 | 品牌或演示设计 | 使用 `$ai-native-design-system`，基于已有品牌规范为这场 12 分钟提案做演示稿，并检查投屏字号。 |
@@ -43,12 +45,17 @@ cp -n shared-design-systems.example.json shared-design-systems.local.json
 
 显式指定优先，例如「使用共享系统 `example-studio` 做这个案例册」。自动匹配以交付物的归属、品牌和媒介为依据。即便在产品代码仓库里，制作跨业务案例册也会查找适用的共享规范。Skill 会在设计前说明每个选中系统约束的部分。明确的匹配直接使用，规则冲突或无法可靠判断时再确认。没有可用规范时，进入原有的视觉方向探索流程。[完整规则和字段说明](core/system-selection.md)
 
-## 产品设计系统
+## 设计系统与 Showcase
 
-- **Concept Mode** 适用于从想法或视觉参考探索方向，按需交付草稿或样张。
-- **Project Mode** 适用于在已有项目中创建、完善或应用系统，沿用项目的框架与惯例。
-- `DESIGN.md` 记录视觉意图、使用规则和生成边界。Tokens 管理具体数值。Showcase 提供组件形态、状态和数值的视觉验证。工程组件库按需建立。
-- 局部修改优先复用既有规则。值得推广的变化由用户确认后同步到对应的 token、文档和样张。遗留界面可逐步迁移。
+设计规范记录视觉意图、规则和边界。Tokens 管理适合量化的具体值。Showcase 用可审阅的样张验证规则产生的实际效果。完整建系统时随规范一起建设，探索阶段可以比较标注了状态的候选方案，正式维护时在授权范围内同步受影响的样张。
+
+| 系统范围 | 可视化展示 |
+| --- | --- |
+| 产品 UI | 默认采用适合产品设备的组件基础画布，验证组件、状态、布局和变量。无工程项目时可用 Concept Mode 探索，在已有项目中沿用 Project Mode 和项目惯例。 |
+| 品牌 | 以数字品牌手册、展览或编辑式样张展现艺术指导、识别线索及跨媒介应用。 |
+| 跨媒介 | 展示共享基础与各媒介的应用规则，按需组合交互演示、整页或对页、图表及幻灯片序列。 |
+
+优先使用满足评审需要的轻量形式。共享 Showcase 随系统独立运行，并在使用模式下保持只读。局部设计改动优先复用现有规则和样张，按实际改动范围验证。[通用 Showcase 工作流](core/showcase.md)
 
 ## 商业物料
 
@@ -66,6 +73,7 @@ cp -n shared-design-systems.example.json shared-design-systems.local.json
 | [系统选择](core/system-selection.md)、[注册示例](shared-design-systems.example.json) | 项目发现、共享绑定和作用范围 |
 | [资产治理](core/asset-governance.md) | 三层资产归属、使用／建设／演进模式、跨仓库写入与知识晋升 |
 | [通用设计流程](core/design-process.md) | 简报、艺术指导、设计研究和设计审查 |
+| [通用 Showcase](core/showcase.md)、[品牌设计](disciplines/brand.md) | 设计系统可视化、演进和验收，及品牌专属展示方法 |
 | [UI 应用](disciplines/ui-apply.md)、[系统创建](disciplines/ui-system.md)、[DESIGN.md 示例](references/DESIGN-md-example.md) | 保留的产品设计系统工作流与示例 |
 | [编辑设计](disciplines/editorial.md)、[营销设计](disciplines/marketing.md)、[商业简报模板](templates/commercial-brief.md) | 商业物料制作与验收 |
 | [反模式库](knowledge/anti-patterns.md)、[设计研究索引](references/design-research.md) | 按需打开的诊断与参考 |

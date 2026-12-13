@@ -17,6 +17,8 @@ Apply [asset governance and its six adoption checks](../core/asset-governance.md
 
 Use `candidate → validated → adopted` for discovery, evidence and publication. Record the reason for merge, revision, rejection or retirement and link the successor. Active guidance lives in its owning module and has provenance in the register.
 
+When adoption changes a design system's rules or assets, use the [Showcase workflow](../core/showcase.md) to identify affected proofs. Synchronize and render those examples within the approved scope.
+
 ## Scope taste feedback
 
 Capture the artifact and version, specific area, user's words, observable symptom, effect, desired comparison and proposed scope. Start with the smallest scope justified by the feedback.

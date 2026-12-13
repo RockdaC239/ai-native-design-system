@@ -1,6 +1,6 @@
 # Product AI Native Design System
 
-`tokens` lock consistency. `DESIGN.md` explains aesthetic intent, usage boundaries, and AI generation rules. Future agents should read this file before generating UI, then use `design/tokens` for exact values and `design/showcase/index.html` for visual proof.
+`DESIGN.md` explains aesthetic intent, usage boundaries, and AI generation rules. Read it before generating UI. Read exact values from the project's token source and visual examples from its Showcase. Common locations are `design/tokens` and `design/showcase/index.html`.
 
 ## 1. Visual Theme & Atmosphere
 
@@ -213,7 +213,7 @@ Define motion as product behavior, not decoration.
 - Preserve the declared type hierarchy.
 - Use exact radius and shadow tiers.
 - Keep density aligned with the product surface.
-- Use showcase and tokens as the visual source of truth.
+- Trace each Showcase example back to its effective rule or token. Review the affected example when either changes.
 
 ### Don't
 

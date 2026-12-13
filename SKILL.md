@@ -1,11 +1,11 @@
 ---
 name: ai-native-design-system
-description: Use when designing or auditing product UI/UX and frontend visuals, building or applying DESIGN.md, design tokens and showcases, designing brand visuals, brochures, casebooks, catalogs, reports, marketing collateral or presentation layouts, governing design assets across projects, or integrating design knowledge and aesthetic feedback into this skill.
+description: Use when designing or auditing product UI/UX, frontend visuals, brand identity, brochures, casebooks, catalogs, reports, marketing collateral or presentations. Build, apply or maintain UI, brand and cross-medium design systems, including DESIGN.md, tokens and visual showcases. Govern design assets across projects and integrate design knowledge or aesthetic feedback.
 ---
 
 # AI Native Design System
 
-Use one entry point for visual design, product design systems and their evolution. Select guidance by the task, audience and delivery medium. Respect approved project and brand decisions within their scope.
+Use one entry point for visual design, design systems and their evolution. Select guidance by the task, audience and delivery medium. Respect approved project and brand decisions within their scope.
 
 ## Establish asset ownership and authority
 
@@ -22,11 +22,11 @@ Open only the matching files and the supporting references needed by that task. 
 | User intent | Load |
 | --- | --- |
 | Apply a selected design system to product UI, including a local UI change | [Apply an existing design system](disciplines/ui-apply.md). |
-| Create, audit, refine or explore a product design system | [Design system workflow](disciplines/ui-system.md) and the [design process](core/design-process.md) for a complete new direction. |
-| Design a product interface, UX flow or frontend visual | [Product UI/UX](disciplines/ui-ux.md). Add the applicable system workflow and load the [design process](core/design-process.md) for a complete new design. |
+| Build, explore, audit or maintain a design system or its Showcase | [Showcase workflow](core/showcase.md) for stage, form, maintenance and QA. For UI systems load [Product system workflow](disciplines/ui-system.md). For brand systems load [Brand design](disciplines/brand.md). For Hybrid systems load the disciplines relevant to their media. Load the [design process](core/design-process.md) for a complete new direction. |
+| Design a product interface, UX flow or frontend visual | [Product UI/UX](disciplines/ui-ux.md). Load the [design process](core/design-process.md) for a complete new design. Add the system route above when the task also builds or changes the system. |
 | Paginated brochure, casebook, catalog, handbook or report | [Editorial design](disciplines/editorial.md) and the [design process](core/design-process.md) for complete work. Add [Marketing design](disciplines/marketing.md) for a commercial objective. |
 | Campaign messaging, sales collateral or promotional graphics | [Marketing design](disciplines/marketing.md). Add the module for its medium and the [design process](core/design-process.md) for complete work. |
-| Identity, brand expression or visual guidelines | [Brand design](disciplines/brand.md) and the [design process](core/design-process.md) for a full identity. Use existing brand rules directly for local changes. |
+| Identity, brand expression or visual guidelines | [Brand design](disciplines/brand.md) and the [design process](core/design-process.md) for a full identity. Add the system route above when the brief builds or changes the brand system itself. Use existing brand rules directly for local changes. |
 | Pitch, business proposal or presentation layout | [Presentation design](disciplines/presentation.md) and the [design process](core/design-process.md) for a complete deck. Add [Marketing design](disciplines/marketing.md) for a persuasive brief. Route a reading-first paginated proposal to Editorial. |
 | Absorb an external design source, capture enduring feedback, or evolve skill rules | [Evolution workflow](evolution/workflow.md). Load the intended destination to check scope and conflicts. |
 
@@ -34,9 +34,9 @@ Combine modules by responsibility. Marketing governs claims and persuasion. The 
 
 ## Work at the right depth
 
-- **Local change.** Inspect the affected material and relevant local rules. Preserve approved direction and surrounding behavior. Make the scoped change and run the smallest useful check.
+- **Local change.** Inspect the affected material and relevant local rules. Preserve approved direction and surrounding behavior. Make the scoped change and run the smallest useful check. Use an existing example as needed. A local design edit needs no new Showcase.
 - **Full visual design.** Identify audience, intent, medium and constraints. Gather source material, structure content, edit the copy, analyze professional references as needed, choose an art direction, establish rules, compose, produce, render, review and revise. Choose tools that suit the medium and handoff.
-- **Product design system.** Choose Concept Mode or Project Mode. Keep design intent in `DESIGN.md`, concrete values in tokens and visual proof in Showcase. Keep approved changes synchronized within their authorized scope.
+- **Design system.** Keep design intent and rules in the specification, quantifiable values in applicable tokens, and visual proof in the Showcase. Include a Showcase when building a complete system. Match the proof to the system's scope and maturity, and synchronize only the affected assets within the authorized scope.
 - **Knowledge change.** Keep project feedback local and use the evolution workflow to validate and obtain destination-owner approval for project-derived guidance.
 
 ## Completion
