@@ -10,6 +10,8 @@ Use this foundation for identity direction and the application of existing brand
 
 ## Build a Brand Showcase
 
+For a complete system that covers commercial material, use the [commercial specification worksheet](../templates/commercial-design-spec.md). Establish usable color pairings, type roles, layout choices, image and graphic treatments, and evidence conventions. Derive decisions with the [commercial design methods](../references/commercial-fundamentals.md) where the brand leaves them open. Record parameters, approved alternatives and observable checks with positive and negative proofs.
+
 For a brand design system, use the [Showcase workflow](../core/showcase.md) for staging, synchronization, ownership and delivery. Make the brand recognizable in the Showcase's own composition. Choose a digital brand manual, editorial sequence, exhibition or other suitable canvas. Open with a complete composition that conveys the art direction. Vary scale, density and the relationship of images to text so the viewer can follow the visual idea. Reserve repeated cards or grids for comparisons that benefit from a common frame. Use the rendered visual examples to lead the sequence, with rules and measurements next to the evidence.
 
 Select examples based on the brief. Consider mark placement and reduction, color pairings, type weights and mixed Chinese and Latin text, grids and whitespace, photography and illustration, graphics and information design, applications across media, research and annotated positive and negative examples. Show enough of each application to make its hierarchy and identity cues visible. For exploration, use comparable samples on the same content and name the decision under review.

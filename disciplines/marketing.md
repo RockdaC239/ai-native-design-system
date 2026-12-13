@@ -2,6 +2,8 @@
 
 Use for campaign and sales materials, product communications and any design intended to influence a customer decision. Own the commercial story, copy and proof. Pair with the delivery discipline for the composition and production checks.
 
+For an open-ended commercial brief, use the [information design methods](../references/commercial-fundamentals.md#information-design) to extract decision records, normalize comparison criteria and define reader tasks before composing. For a complete standalone promotional piece use the relevant visual methods from the same guide.
+
 ## Decide what the reader needs
 
 - Identify the primary buyer or evaluator, their decision stage, objections, channel, and the action the material should support. Distinguish a buyer from the end user when they differ.

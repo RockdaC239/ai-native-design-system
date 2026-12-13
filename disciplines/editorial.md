@@ -2,6 +2,8 @@
 
 Use for brochures, casebooks, handbooks, catalogs, reports and other reading-first publications. Use [Marketing design](marketing.md) alongside this guide when the publication supports a customer decision.
 
+For complete commercial work, use the relevant sections of [Commercial design fundamentals](../references/commercial-fundamentals.md) to choose and test the color, type, layout, image and information treatments. Apply the reading question and delivery checks below to the actual export.
+
 ## Plan and prototype
 
 1. Choose the primary reading environment and distribution format. Record trim or screen size, orientation, page versus spread, binding when applicable, languages, accessibility needs and source format.
