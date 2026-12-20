@@ -1,0 +1,27 @@
+{
+  "id": "ibm-design-language",
+  "version": "2026-12-20 public web snapshot",
+  "index": "INDEX.md",
+  "topics": {
+    "typography": "foundations.md",
+    "color": "foundations.md",
+    "layout": "foundations.md",
+    "imagery": "visual-language.md",
+    "motion": "visual-language.md",
+    "accessibility": "foundations.md",
+    "brand": "visual-language.md",
+    "data": "visual-language.md",
+    "print": "foundations.md",
+    "philosophy": "foundations.md",
+    "iconography": "visual-language.md"
+  },
+  "sources": "sources.csv",
+  "implementation": "implementation.md",
+  "evaluation": "evaluation.md",
+  "rights": "rights.md",
+  "brand_override_roles": {
+    "font.latin": "I-TYPE",
+    "brand.field": "I-COLOR"
+  },
+  "inheritance": []
+}

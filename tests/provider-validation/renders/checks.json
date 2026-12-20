@@ -1,0 +1,419 @@
+[
+  {
+    "rule": "G-TYPE",
+    "description": "Desktop heading 48 style",
+    "actual": [
+      "48px",
+      "56px",
+      "600",
+      "-2.88px"
+    ],
+    "expected": [
+      "48px",
+      "56px",
+      "600",
+      "-2.88px"
+    ],
+    "pass": true
+  },
+  {
+    "rule": "G-INTERACTION",
+    "description": "Desktop action hit target",
+    "actual": 40,
+    "expected": ">=24px",
+    "pass": true
+  },
+  {
+    "rule": "G-COLOR",
+    "description": "Primary contrast",
+    "actual": 17.9278402530276,
+    "expected": ">=4.5",
+    "pass": true
+  },
+  {
+    "rule": "G-LAYOUT",
+    "description": "Resting raised media radius",
+    "actual": "12px",
+    "expected": "12px",
+    "pass": true
+  },
+  {
+    "rule": "G-TYPE",
+    "description": "Actual default Geist font",
+    "actual": [
+      {
+        "family": "Geist",
+        "custom": true,
+        "glyphs": 47
+      }
+    ],
+    "expected": "custom Geist family",
+    "pass": true
+  },
+  {
+    "rule": "G-COLOR",
+    "description": "Independent brand action",
+    "actual": "rgb(0, 90, 81)",
+    "expected": "rgb(0, 90, 81)",
+    "pass": true
+  },
+  {
+    "rule": "G-TYPE",
+    "description": "Brand font is active",
+    "actual": "\"IBM Plex Sans\", Arial, sans-serif",
+    "expected": "IBM Plex Sans",
+    "pass": true
+  },
+  {
+    "rule": "G-TYPE",
+    "description": "Actual brand Plex Latin font",
+    "actual": [
+      {
+        "family": "IBM Plex Sans SmBld",
+        "custom": true,
+        "glyphs": 47
+      }
+    ],
+    "expected": "custom IBM Plex",
+    "pass": true
+  },
+  {
+    "rule": "G-LAYOUT",
+    "description": "Mobile reflow",
+    "actual": false,
+    "expected": false,
+    "pass": true
+  },
+  {
+    "rule": "G-TYPE",
+    "description": "Mobile heading",
+    "actual": [
+      "32px",
+      "40px"
+    ],
+    "expected": [
+      "32px",
+      "40px"
+    ],
+    "pass": true
+  },
+  {
+    "rule": "G-INTERACTION",
+    "description": "Mobile action",
+    "actual": 44,
+    "expected": ">=44px",
+    "pass": true
+  },
+  {
+    "rule": "G-TYPE",
+    "description": "Brand Chinese font stack",
+    "actual": "\"Noto Sans SC Variable\", \"PingFang SC\", sans-serif",
+    "expected": "Noto Sans SC Variable",
+    "pass": true
+  },
+  {
+    "rule": "G-TYPE",
+    "description": "Actual open Chinese font glyphs",
+    "actual": [
+      {
+        "family": "Noto Sans SC Thin",
+        "custom": true,
+        "glyphs": 4
+      }
+    ],
+    "expected": "custom Noto SC",
+    "pass": true
+  },
+  {
+    "rule": "G-INTERACTION",
+    "description": "Focus visible",
+    "actual": "solid",
+    "expected": "solid",
+    "pass": true
+  },
+  {
+    "rule": "G-COLOR",
+    "description": "Injected low-contrast fault detected",
+    "actual": 1.1602304710270739,
+    "expected": "<4.5",
+    "pass": true
+  },
+  {
+    "rule": "G-INTERACTION",
+    "description": "Injected small-target fault detected",
+    "actual": 20,
+    "expected": "<44px",
+    "pass": true
+  },
+  {
+    "rule": "C-COLOR",
+    "description": "Official default primary",
+    "actual": "rgb(15, 98, 254)",
+    "expected": "rgb(15, 98, 254)",
+    "pass": true
+  },
+  {
+    "rule": "C-COMPONENTS",
+    "description": "Actual Carbon button and table class",
+    "actual": 4,
+    "expected": 2,
+    "pass": true
+  },
+  {
+    "rule": "C-LAYOUT",
+    "description": "Spacing scale in summary",
+    "actual": "24px",
+    "expected": "24px",
+    "pass": true
+  },
+  {
+    "rule": "C-COLOR",
+    "description": "Theme primary brand override",
+    "actual": "rgb(0, 90, 81)",
+    "expected": "rgb(0, 90, 81)",
+    "pass": true
+  },
+  {
+    "rule": "C-COLOR",
+    "description": "Theme hover distinct and readable",
+    "actual": "rgb(0, 76, 68)",
+    "expected": "changed; >=4.5 contrast",
+    "pass": true
+  },
+  {
+    "rule": "C-TYPE",
+    "description": "Brand Chinese font stack",
+    "actual": "\"Noto Sans SC Variable\", \"PingFang SC\", sans-serif",
+    "expected": "Noto Sans SC Variable",
+    "pass": true
+  },
+  {
+    "rule": "C-TYPE",
+    "description": "Actual open Chinese font glyphs",
+    "actual": [
+      {
+        "family": "Noto Sans SC Thin",
+        "custom": true,
+        "glyphs": 4
+      }
+    ],
+    "expected": "custom Noto SC",
+    "pass": true
+  },
+  {
+    "rule": "C-TYPE",
+    "description": "Actual official Plex font",
+    "actual": [
+      {
+        "family": "IBM Plex Sans",
+        "custom": true,
+        "glyphs": 11
+      }
+    ],
+    "expected": "custom IBM Plex",
+    "pass": true
+  },
+  {
+    "rule": "C-COMPONENTS",
+    "description": "Official table sort",
+    "actual": "ascending",
+    "expected": "ascending",
+    "pass": true
+  },
+  {
+    "rule": "C-COMPONENTS",
+    "description": "Filter reduces rows",
+    "actual": 1,
+    "expected": 1,
+    "pass": true
+  },
+  {
+    "rule": "C-ACCESS",
+    "description": "Modal has accessible name",
+    "actual": "Create a work order",
+    "expected": "present",
+    "pass": true
+  },
+  {
+    "rule": "C-COMPONENTS",
+    "description": "Cancel preserves data",
+    "actual": 5,
+    "expected": 5,
+    "pass": true
+  },
+  {
+    "rule": "C-COMPONENTS",
+    "description": "Create updates records",
+    "actual": 6,
+    "expected": 6,
+    "pass": true
+  },
+  {
+    "rule": "C-LAYOUT",
+    "description": "Mobile page no global overflow",
+    "actual": false,
+    "expected": false,
+    "pass": true
+  },
+  {
+    "rule": "C-LAYOUT",
+    "description": "Mobile contained table can scroll to remaining columns",
+    "actual": true,
+    "expected": true,
+    "pass": true
+  },
+  {
+    "rule": "C-LAYOUT",
+    "description": "Mobile search fits",
+    "actual": 294,
+    "expected": ">=180px",
+    "pass": true
+  },
+  {
+    "rule": "C-COLOR",
+    "description": "Injected theme contrast defect detected",
+    "actual": 1.1602304710270739,
+    "expected": "<4.5",
+    "pass": true
+  },
+  {
+    "rule": "I-GRID",
+    "description": "A4 live area equal divisions",
+    "actual": [
+      156.844,
+      156.844,
+      156.859,
+      156.859
+    ],
+    "expected": "4 x 41.5mm",
+    "pass": true
+  },
+  {
+    "rule": "I-GRID",
+    "description": "Base-unit gutter and margins",
+    "actual": [
+      15.1181,
+      60.4724
+    ],
+    "expected": "4mm / 16mm",
+    "pass": true
+  },
+  {
+    "rule": "I-COMPOSITION",
+    "description": "Sheet content fits",
+    "actual": 1123,
+    "expected": 1123,
+    "pass": true
+  },
+  {
+    "rule": "I-TYPE",
+    "description": "42/50 point headline",
+    "actual": [
+      "56px",
+      "66.6667px"
+    ],
+    "expected": [
+      "56px",
+      "66.6667px"
+    ],
+    "pass": true
+  },
+  {
+    "rule": "I-COLOR",
+    "description": "Default IBM blue field",
+    "actual": "rgb(15, 98, 254)",
+    "expected": "rgb(15, 98, 254)",
+    "pass": true
+  },
+  {
+    "rule": "I-COLOR",
+    "description": "Brand field has adequate white text contrast",
+    "actual": 8.135492429466709,
+    "expected": ">=4.5",
+    "pass": true
+  },
+  {
+    "rule": "I-TYPE",
+    "description": "Brand Chinese font stack",
+    "actual": "\"Noto Sans SC Variable\", \"PingFang SC\", sans-serif",
+    "expected": "Noto Sans SC Variable",
+    "pass": true
+  },
+  {
+    "rule": "I-TYPE",
+    "description": "Actual open Chinese font glyphs",
+    "actual": [
+      {
+        "family": "Noto Sans SC Thin",
+        "custom": true,
+        "glyphs": 4
+      }
+    ],
+    "expected": "custom Noto SC",
+    "pass": true
+  },
+  {
+    "rule": "I-GRID",
+    "description": "Injected unequal columns detected",
+    "actual": [
+      125.484,
+      250.969,
+      125.484,
+      125.484
+    ],
+    "expected": "not equal",
+    "pass": true
+  },
+  {
+    "rule": "ROUTING",
+    "description": "Only selected provider routes, same external brand",
+    "actual": {
+      "provider": "geist",
+      "brand": "meridian-example",
+      "topics": [
+        "typography",
+        "color",
+        "layout",
+        "interaction"
+      ],
+      "gaps": []
+    },
+    "expected": "no unintended provider or gaps",
+    "pass": true
+  },
+  {
+    "rule": "ROUTING",
+    "description": "Only selected provider routes, same external brand",
+    "actual": {
+      "provider": "carbon",
+      "brand": "meridian-example",
+      "topics": [
+        "typography",
+        "color",
+        "layout",
+        "components"
+      ],
+      "gaps": []
+    },
+    "expected": "no unintended provider or gaps",
+    "pass": true
+  },
+  {
+    "rule": "ROUTING",
+    "description": "Only selected provider routes, same external brand",
+    "actual": {
+      "provider": "ibm-design-language",
+      "brand": "meridian-example",
+      "topics": [
+        "typography",
+        "color",
+        "layout",
+        "imagery",
+        "print"
+      ],
+      "gaps": []
+    },
+    "expected": "no unintended provider or gaps",
+    "pass": true
+  }
+]

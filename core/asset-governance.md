@@ -4,7 +4,7 @@ Business projects use and validate shared design systems. Reusable lessons can m
 
 | Owner | Owns |
 | --- | --- |
-| General design skill | Design methods, workflows, general knowledge, recurring anti-patterns, quality criteria and asset governance. |
+| General design skill | Design methods, workflows, general knowledge, recurring anti-patterns, quality criteria, asset governance, provider knowledge, source metadata and integration adapters. |
 | Shared design system | A brand or organization's design thinking, aesthetic preferences, visual language, specifications, brand assets, transferable research, reusable patterns and templates, standalone samples, approved knowledge and engineering assets. |
 | Business project | Business copy and data, screenshots, design sources and deliverables, project-specific research and decisions, customer material, internal records and local exceptions. Its project-level design system can include its own product components and design assets. Normal rights and confidentiality requirements apply. |
 

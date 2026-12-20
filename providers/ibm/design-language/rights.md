@@ -1,0 +1,10 @@
+# IBM Design Language sources, rights and revision
+
+Reviewed 2026-12-20. Official [site](https://www.ibm.com/design/language/), its primary sidebar, in-page linked design/usage/contribution/production tabs and relevant resource links were recursively traversed. The [source inventory](sources.csv) includes six 404 paths observed in linked navigation (including relative-link path issues); canonical working usage pages are separately indexed when available. The site displayed a 14 December 2026 date on checked core pages.
+
+- [IBM terms](https://www.ibm.com/legal/terms) and the applicable specific asset terms apply to IBM website copy, gallery, marks, photographs, diagrams and templates. IBM marks (8-Bar, Rebus) are protected brand resources with distinct usage requirements. Link only; secure permission for actual reuse as applicable. Downloadable .ai, zip and partner-logo PDF resources remain indexed metadata. No assets or page bodies copied.
+- [IBM Plex](https://github.com/IBM/plex) head ba3013d72a8419a22c758cc51c44e04ac7ea565b, [OFL 1.1](https://github.com/IBM/plex/blob/master/LICENSE.txt), copyright IBM Corp., Reserved Font Name Plex. Preserve font license and applicable naming conditions.
+- Public site links its edit pages to [design-language-website](https://github.com/carbon-design-system/design-language-website). The attempted raw LICENSE at master returned 404, so website-source license is unconfirmed here. It is not a dependency. IBM palette and grid numbers are scoped to the public specification. Carbon's implementation license does not extend to unrelated IBM brand materials.
+- Independent local synthesis and original illustrative output use no IBM trademarks, photos, icon artwork or editorial page images. Review upstream change notes and source tabs for updates.
+
+Limitations: original illustration/photography production and output-profile specifications require live source consultation and independent asset permissions. [Maintenance](../../../docs/provider-maintenance.md).

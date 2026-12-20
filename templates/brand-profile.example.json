@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "meridian-example",
+  "name": "Meridian Works",
+  "identity": {
+    "positioning": "Engineering for resilient infrastructure",
+    "language": "Measured, precise, grounded",
+    "wordmark": "Meridian Works"
+  },
+  "colors": {
+    "primary": "#005A51",
+    "secondary": "#A8DDD2",
+    "accent": "#005A51"
+  },
+  "typography": {
+    "latin": ["IBM Plex Sans", "Arial", "sans-serif"],
+    "zh-Hans": ["Noto Sans SC Variable", "PingFang SC", "sans-serif"],
+    "mono": ["IBM Plex Mono", "monospace"]
+  },
+  "assets": [],
+  "imagery": "Original contextual infrastructure photography or explanatory diagrams with factual captions.",
+  "constraints": ["Use the wordmark consistently.", "Use primary green only where contrast and semantic roles permit."],
+  "overrides": {
+    "geist": [
+      {"rule": "G-TYPE", "role": "font.latin", "value": "typography.latin", "reason": "Approved brand family; retest type role dimensions and CJK fallback."},
+      {"rule": "G-COLOR", "role": "action.primary", "value": "colors.primary", "reason": "Brand action accent; retain accessible foreground and interaction states."}
+    ],
+    "carbon": [
+      {"rule": "C-TYPE", "role": "font.latin", "value": "typography.latin", "reason": "Brand family is compatible with IBM Plex foundation."},
+      {"rule": "C-COLOR", "role": "action.primary", "value": "colors.primary", "reason": "Map to interactive primary button theme with derived state tokens."}
+    ],
+    "ibm-design-language": [
+      {"rule": "I-TYPE", "role": "font.latin", "value": "typography.latin", "reason": "Approved brand family aligns with type hierarchy."},
+      {"rule": "I-COLOR", "role": "brand.field", "value": "colors.primary", "reason": "Brand field replaces IBM blue emphasis for this non-IBM publication; verify contrast and pairing."}
+    ]
+  }
+}

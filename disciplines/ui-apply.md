@@ -2,7 +2,7 @@
 
 Use this application workflow when [system selection](../core/system-selection.md) identifies an applicable project or shared design system for product UI. Check writes against [asset governance](../core/asset-governance.md).
 
-In this mode, the design system is the source of truth. Do **not** invent a new visual direction, palette, spacing rhythm, component style, or interaction language unless the user explicitly asks to evolve the design system.
+In this mode, the selected system and approved brand adaptations govern design. If a professional provider is selected, follow its own component guidance and implementation path. Do **not** invent a new visual direction, palette, spacing rhythm, component style, or interaction language unless the user explicitly asks to evolve the design system.
 
 Before changing UI, do this:
 

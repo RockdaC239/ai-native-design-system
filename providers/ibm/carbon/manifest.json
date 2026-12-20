@@ -1,0 +1,39 @@
+{
+  "id": "carbon",
+  "version": "v11; @carbon/react 1.123.0; docs 2026-12-20",
+  "index": "INDEX.md",
+  "topics": {
+    "typography": "foundations.md",
+    "color": "foundations.md",
+    "layout": "foundations.md",
+    "imagery": "foundations.md",
+    "motion": "foundations.md",
+    "accessibility": "foundations.md",
+    "interaction": "components.md",
+    "components": "components.md",
+    "patterns": "patterns.md",
+    "data": "patterns.md",
+    "ai": "patterns.md",
+    "experiences": "patterns.md"
+  },
+  "sources": "sources.csv",
+  "implementation": "implementation.md",
+  "evaluation": "evaluation.md",
+  "rights": "rights.md",
+  "brand_override_roles": {
+    "font.latin": "C-TYPE",
+    "action.primary": "C-COLOR"
+  },
+  "inheritance": [
+    {
+      "provider": "ibm-design-language",
+      "scope": [
+        "IBM Plex typeface and scale as implemented by @carbon/type",
+        "IBM graded palette as implemented by @carbon/colors/themes",
+        "2x Grid foundation as implemented by @carbon/layout"
+      ],
+      "authority": "https://www.carbondesignsystem.com/building-blocks/foundations/2x-grid/overview",
+      "loading": "Use Carbon implementations and rules; no automatic loading of IDL visual-language or other guidance."
+    }
+  ]
+}

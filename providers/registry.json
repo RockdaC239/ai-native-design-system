@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "providers": [
+    {
+      "id": "geist",
+      "name": "Geist Design System",
+      "aliases": ["Geist", "Vercel", "Vercel Geist", "vercel/geist"],
+      "manifest": "vercel/geist/manifest.json",
+      "recommended_for": ["website", "technology", "developer", "web-app", "documentation"]
+    },
+    {
+      "id": "carbon",
+      "name": "Carbon Design System",
+      "aliases": ["Carbon", "IBM Carbon", "IBM Carbon Design System", "ibm/carbon"],
+      "manifest": "ibm/carbon/manifest.json",
+      "recommended_for": ["enterprise-ui", "business-management", "dashboard", "data", "web-app"]
+    },
+    {
+      "id": "ibm-design-language",
+      "name": "IBM Design Language",
+      "aliases": ["IBM Design Language", "IDL", "ibm/design-language"],
+      "manifest": "ibm/design-language/manifest.json",
+      "recommended_for": ["brochure", "publication", "poster", "brand", "presentation", "print"]
+    }
+  ]
+}

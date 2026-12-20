@@ -1,6 +1,20 @@
 # AI Native Design System
 
-一个面向 Codex 的 AI 原生设计 Skill。用同一个 `$ai-native-design-system` 处理产品 UI/UX、品牌、出版物、营销物料和演示设计，建立适合产品、品牌或跨媒介使用的设计系统及可视化 Showcase。Skill 根据交付目标加载相关模块。
+一个面向 Codex 的专业设计体系集成与调度 Skill。根据任务选择 Geist、IBM Design Language 或 Carbon，按需加载来源、知识、工程实现和审计规则，再独立适配外部品牌。保留原有产品、商业出版物、品牌和演示设计方法。
+
+## 选择专业设计 Provider
+
+| Provider | 应用方向 |
+| --- | --- |
+| [Geist](providers/vercel/geist/INDEX.md) | 技术网站、Web 应用、开发者体验 |
+| [Carbon](providers/ibm/carbon/INDEX.md) | 企业产品、数据密集型界面 |
+| [IBM Design Language](providers/ibm/design-language/INDEX.md) | 跨媒介品牌、商业宣传、编辑出版、演示 |
+
+例如「使用 Geist Design System，结合我的 Brand Profile，设计科技公司官网」。明确指定优先；若没有指定，Skill 根据交付物推荐合适体系。可直接读取 [Provider 注册表](providers/registry.json) 和各自 INDEX。 [品牌配置示例](templates/brand-profile.example.json) 独立声明身份、颜色、中英文字体、资产、艺术方向和覆盖项目。
+
+`python3 scripts/resolve_provider.py --provider carbon --topic typography --topic components --brand /path/to/brand-profile.json`
+
+各体系保留官方信息架构和来源，未收录细节标为索引或缺失，使用时查对应官方页面。详见[迁移审计](docs/migration-audit.md)、[维护指南](docs/provider-maintenance.md)和[实渲验证](tests/provider-validation/README.md)。
 
 ## 安装与更新
 
@@ -28,7 +42,7 @@ git clone https://github.com/RockdaC239/ai-native-design-system.git ~/.codex/ski
 
 对完整材料，附上现有品牌规范、原始文案、可发布截图或图片、可引用的证据、目标读者、发布渠道和预期行动。对局部修改，给出范围和已有依据即可。
 
-## 发现和选择设计系统
+## 发现项目与共享品牌系统
 
 | 类型 | 归属与发现方式 |
 | --- | --- |
@@ -43,7 +57,7 @@ cp -n shared-design-systems.example.json shared-design-systems.local.json
 
 每项填写唯一 ID、名称、用途、本地仓库路径、仓库内的规范入口，以及适用品牌、业务和场景。建设中的系统可以设置 `"status": "pending"` 和 `"entry": null`。正式规范获批后，填写入口并改为 `ready`。真实配置由 Git 忽略，公开仓库只提供示例与读取说明。项目级系统直接发现，无需注册。
 
-显式指定优先，例如「使用共享系统 `example-studio` 做这个案例册」。自动匹配以交付物的归属、品牌和媒介为依据。即便在产品代码仓库里，制作跨业务案例册也会查找适用的共享规范。Skill 会在设计前说明每个选中系统约束的部分。明确的匹配直接使用，规则冲突或无法可靠判断时再确认。没有可用规范时，进入原有的视觉方向探索流程。[完整规则和字段说明](core/system-selection.md)
+显式指定优先，例如「使用共享系统 `example-studio` 做这个案例册」。自动匹配以交付物的归属、品牌和媒介为依据。即便在产品代码仓库里，制作跨业务案例册也会查找适用的共享规范。Skill 会在设计前说明每个选中系统约束的部分。明确的匹配直接使用，规则冲突或无法可靠判断时再确认。没有可用项目或品牌规范时，使用已选专业 Provider 或推荐适用 Provider；如任务属于自建规范，进入视觉方向探索流程。[完整规则和字段说明](core/system-selection.md)
 
 ## 设计系统与 Showcase
 

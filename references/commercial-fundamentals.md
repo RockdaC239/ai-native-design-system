@@ -2,7 +2,7 @@
 
 Use the relevant sections for a complete brochure, report, proposal or sales piece and for a decision that needs a new rule. Work with real-length copy and available artwork. Establish the audience's decision, the actual delivery condition and approved brand constraints first. Start with the existing page map and claim ledger. Record the deciding tests with the artifact.
 
-Separate three kinds of instruction: a **principle** such as keeping evidence interpretable, a **medium method** such as checking contrast in the actual sRGB PDF, and a **brand value** such as a selected ink, font, margin or heading size. Public examples and trial values belong to their stated scope. When comparing alternatives, keep other variables steady where practical and preserve the stronger part of either result.
+When a professional provider is selected, apply its scope, parameters and qualitative guidance first. Use this document for supporting methods, proofing and explicitly recorded gaps. Separate three kinds of instruction: a **principle** such as keeping evidence interpretable, a **medium method** such as checking contrast in the actual sRGB PDF, and a **brand value** such as a selected ink, font, margin or heading size. Public examples and trial values belong to their stated scope. When comparing alternatives, keep other variables steady where practical and preserve the stronger part of either result.
 
 ## Color
 

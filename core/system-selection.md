@@ -1,6 +1,6 @@
 # Discover and Select Design Systems
 
-Use this before designing or applying a system. Start with [asset governance](asset-governance.md) to identify the owning project and mode. Establish the deliverable, owning project, brand, business and medium from the request and available context. A project that supplies subject matter or screenshots may differ from the owner of the deliverable.
+Use this to discover approved project and shared brand systems. For a professional provider, use [provider selection and brand adaptation](provider-selection.md) independently. Start with [asset governance](asset-governance.md) to identify the owning project and mode. Establish the deliverable, owning project, brand, business and medium from the request and available context. A project that supplies subject matter or screenshots may differ from the owner of the deliverable.
 
 - **Project Design System.** Lives in a product or project repository and evolves with it. Discover it in that repository.
 - **Shared Design System.** Lives in an independent repository with its own lifecycle. Its declared scope can cover multiple products' UI, commercial materials, or other media.

@@ -1,0 +1,16 @@
+# C-COMPONENTS · Component decisions and case routing
+
+Use the component inventory (guidelines, code, specifications, accessibility for each available tab) and installed @carbon/react. The individual component routes under the [official components](https://www.carbondesignsystem.com/building-blocks/core/components/overview) contain actual examples and Do/Don't cases. Below are task-level entry points, not a replacement for state-specific specification.
+
+| Task | Components and decisions (open the corresponding page in sources.csv) |
+| --- | --- |
+| Navigation/shell | UI shell header, left panel, right panel; breadcrumb for levels; tabs for peer views; content switcher for related alternatives in a view; link for navigation; tree view for hierarchy. Preserve location, focus and panel states. |
+| Actions | Button primary is the main task action, secondary/tertiary/ghost for supporting roles, danger for irreversible confirmation; menu and menu buttons when related actions are available. Inspect action priority and icon label. |
+| Inputs | Text input, number input, date picker, search, select, dropdown, checkbox, radio button, toggle, slider, file uploader, form. Use valid labels and helper/error text; native semantics and accessible focus; checkbox for independent choice, radio for exclusive set, toggle for immediate setting. Search/filter affects actual collection and communicates results. |
+| Content | Accordion for optional disclosure; list/contained list for related items; structured list for values and term relationships; tile for clearly grouped content; code snippet for exact code; tag for compact categorical/status metadata. |
+| Data | Data table for sortable/filterable/selected rows, explicit headers and toolbar; pagination for bounded page navigation. Use table size consistent with density, keep actions associated with rows, distinguish batch mode and selection. |
+| Overlay | Modal for decision/confirmation where interruption warranted, popover for contextual information, tooltip for supplementary label, toggletip for deliberate additional context. Maintain focus and escape/return, provide keyboard operation. |
+| Feedback | Notification inline/toast/actionable based on persistence and response; loading/inline loading to communicate progress; progress bar for known progress; progress indicator for ordered multi-step process. |
+| AI | AI label discloses AI-generated content/assistance with explanation; follow the Carbon for AI guidance and current component specifications. |
+
+Examples: [Data table](https://www.carbondesignsystem.com/building-blocks/core/components/data-table/guidelines), [Button](https://www.carbondesignsystem.com/building-blocks/core/components/button/guidelines), [Modal](https://www.carbondesignsystem.com/building-blocks/core/components/modal/guidelines), [Notification](https://www.carbondesignsystem.com/building-blocks/core/components/notification/guidelines). Check available code and accessibility tabs for exact behavior and sizes. Review toolbar/action hierarchy, focus/interaction, responsive behavior and task outcomes. Advanced Carbon for IBM Products and Carbon Labs entries may be experimental or separate libraries; verify release status and package before using.

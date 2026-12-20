@@ -5,7 +5,7 @@ description: Use when designing or auditing product UI/UX, frontend visuals, bra
 
 # AI Native Design System
 
-Use one entry point for visual design, design systems and their evolution. Select guidance by the task, audience and delivery medium. Respect approved project and brand decisions within their scope.
+Use one entry point to integrate, select and apply professional design providers, execute visual design, adapt independent brands and audit results. The provider supplies professional rules; brand identity and project needs supply scoped configuration. Existing methods support execution and quality review.
 
 ## Establish asset ownership and authority
 
@@ -13,7 +13,7 @@ At intake, read [Design Asset Governance](core/asset-governance.md) and identify
 
 ## Select design sources
 
-Before designing or applying a system, use [design system discovery and selection](core/system-selection.md). Identify the intended project, brand and deliverable. Honor explicit selection, then resolve project or shared rules within their scope. Briefly state the applicable sources and their responsibilities before design begins. For a knowledge-only task, follow the evolution route directly.
+Before designing or applying a system, read [professional provider selection](core/provider-selection.md) and the [provider registry](providers/registry.json). Select one provider by explicit ID/alias or recommend by medium and task. Read its manifest and INDEX, then only the relevant topic files. Consult indexed official sources for uncovered detail. Never silently blend the providers. Use [design system discovery and selection](core/system-selection.md) independently for project and shared brand rules. State the source responsibilities, brand overrides and gaps. Existing local-system maintenance can continue through the project route. For a knowledge-only task, follow the evolution route directly.
 
 ## Route the task
 
@@ -30,7 +30,7 @@ Open only the matching files and the supporting references needed by that task. 
 | Pitch, business proposal or presentation layout | [Presentation design](disciplines/presentation.md) and the [design process](core/design-process.md) for a complete deck. Add [Marketing design](disciplines/marketing.md) for a persuasive brief. Route a reading-first paginated proposal to Editorial. |
 | Absorb an external design source, capture enduring feedback, or evolve skill rules | [Evolution workflow](evolution/workflow.md). Load the intended destination to check scope and conflicts. |
 
-Combine modules by responsibility. Marketing governs claims and persuasion. The delivery discipline governs format, composition and visual QA. UI/UX governs behavior and responsiveness on a marketing site. Editorial governs pagination in a PDF. Existing brand rules govern identity. Surface conflicts that require changing the brief or project rules.
+Use the following execution methods within the selected provider and brand decisions. Historical sample values and general style recipes are scoped examples; do not use them to override provider parameters. Combine modules by responsibility. Marketing governs claims and persuasion. The delivery discipline governs format, composition and visual QA. UI/UX governs behavior and responsiveness on a marketing site. Editorial governs pagination in a PDF. Existing brand rules govern identity. Surface conflicts that require changing the brief or project rules.
 
 ## Work at the right depth
 
@@ -43,4 +43,4 @@ Combine modules by responsibility. Marketing governs claims and persuasion. The 
 
 For a complete visual design, [inspect the render and critique its aesthetic quality](core/visual-qa.md) in the intended medium. Resolve material weaknesses in visual idea, focus, rhythm or brand recognition before final delivery. For a complete commercial publication, use the [commercial brief](templates/commercial-brief.md) to connect claims, proof, page order and review. For publications, review all rendered final pages and an ordered thumbnail overview, plus device or print checks applicable to the agreed delivery. When assets, devices or rendering are unavailable, state what remains unchecked and label provisional output accordingly.
 
-Report deliverables, relevant decisions, verification performed and remaining issues.
+For selected-provider work, run its evaluation rules against computed values, states and the rendered work. Record rule ID, source, actual evidence, findings, corrections, brand adaptation and uncovered items. Report deliverables, relevant decisions, verification performed and remaining issues. See [provider maintenance](docs/provider-maintenance.md) for adding and refreshing providers.

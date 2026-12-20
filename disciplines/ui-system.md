@@ -113,7 +113,7 @@ Create semantic token groups, not just raw palettes:
 - `density`: roomy, balanced, compact.
 - `motion`: durations, easing, press/float transforms.
 
-Tokens should use explicit hex/rgba values for important visuals, especially when Android WebView or embedded runtimes matter.
+When applying a professional provider, take its actual scales and role vocabulary first; the groups and examples above are for independent system construction. Tokens should use explicit hex/rgba values for important visuals, especially when Android WebView or embedded runtimes matter.
 
 ### 6. Write DESIGN.md
 

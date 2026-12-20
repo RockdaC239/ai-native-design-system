@@ -1,0 +1,26 @@
+{
+  "id": "geist",
+  "version": "2026-12-20 public web snapshot",
+  "index": "INDEX.md",
+  "topics": {
+    "typography": "foundations.md",
+    "color": "foundations.md",
+    "layout": "foundations.md",
+    "imagery": "foundations.md",
+    "motion": "foundations.md",
+    "accessibility": "foundations.md",
+    "interaction": "foundations.md",
+    "components": "components.md",
+    "terminal": "foundations.md",
+    "brand": "foundations.md"
+  },
+  "sources": "sources.csv",
+  "implementation": "implementation.md",
+  "evaluation": "evaluation.md",
+  "rights": "rights.md",
+  "brand_override_roles": {
+    "font.latin": "G-TYPE",
+    "action.primary": "G-COLOR"
+  },
+  "inheritance": []
+}

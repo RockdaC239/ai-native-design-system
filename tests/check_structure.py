@@ -24,6 +24,7 @@ if not description or not 1 <= len(description[1]) <= 1024:
 routes = [
     "core/asset-governance.md",
     "core/system-selection.md",
+    "core/provider-selection.md",
     "core/showcase.md",
     "disciplines/ui-apply.md",
     "disciplines/ui-system.md",
@@ -112,7 +113,7 @@ if (ROOT / ".git").exists():
             errors.append(f"{private_registry}: {message}")
 
 link_pattern = re.compile(r"\[[^\]\n]+\]\(([^)\s]+)\)")
-documents = sorted(ROOT.rglob("*.md"))
+documents = sorted(p for p in ROOT.rglob("*.md") if "node_modules" not in p.parts and ".build" not in p.parts)
 number_of_links = 0
 for document in documents:
     for link in link_pattern.findall(document.read_text(encoding="utf-8")):

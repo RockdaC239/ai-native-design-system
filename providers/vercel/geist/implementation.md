@@ -1,0 +1,9 @@
+# Geist implementation
+
+Use official [geist](https://www.npmjs.com/package/geist) npm font package (tested 1.10.0) or its [font releases](https://github.com/vercel/geist-font/releases). Next.js can use the package's font exports; plain HTML can load licensed WOFF2 with @font-face. Keep OFL notice with distributed font files. Use semantic CSS role variables and native accessible controls, adapting existing framework components as needed.
+
+[tokens.json](tokens.json) contains observed numeric typography roles, material corner radii and a neutral sample from the published web examples. Implement these as CSS variables/class mappings, preserving numeric roles. Use the official live color page to retrieve actual hue values including P3/fallback. Public style values are periodically updated and the table is a scoped observation. Use role-specific named styles (heading, label, button, copy). Example mapping: `heading-48` → 48px/56px, weight 600, tracking -2.88px. For very narrow hero use `heading-32` → 32/40, -1.28px. Browser native CSS grid, custom responsive cell guides and accessible native controls are independent implementations. Any guide line, gap or shadow outside the captured values should be derived from official examples or recorded locally.
+
+[Geist examples](https://vercel.com/geist/introduction) use Vercel's own component names and properties. These are case references. No assumption that a corresponding public library package is available or that page code licenses private internals. Third-party libraries called Geist may have different ownership and rules; verify independently before use.
+
+[Validation website](../../../tests/provider-validation/geist.html) demonstrates a scoped independent technology marketing website. It uses source-derived numeric roles, original content and original CSS.

@@ -1,2 +1,6 @@
 .DS_Store
 /shared-design-systems.local.json
+
+/tests/provider-validation/node_modules/
+/tests/provider-validation/.build/
+**/__pycache__/
