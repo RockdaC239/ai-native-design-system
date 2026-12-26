@@ -74,59 +74,154 @@ try {
   assert.ok(await p.evaluate(() => !!document.fullscreenElement));
   await p.evaluate(() => document.exitFullscreen());
   await p.evaluate(() => document.activeElement.blur());
-  const popup = p.waitForEvent("popup");
-  await key("p");
-  const speaker = await popup;
-  speaker.setDefaultTimeout(4000);
-  await speaker.locator("#practice").click();
-  await speaker.locator("#next").click();
-  assert.equal(await index(), 1);
-  await speaker.locator("p").getByText(/空格/).waitFor();
-  await speaker
-    .frameLocator("iframe")
-    .first()
+  const click = (id) => p.locator("#ppt-" + id).click();
+  const synced = () => p.locator('#ppt-sync[data-state="synced"]').waitFor();
+  const openAudience = async (action) => {
+    const popup = p.waitForEvent("popup");
+    await action();
+    const a = await popup;
+    a.setDefaultTimeout(4500);
+    await synced();
+    return a;
+  };
+  let audience = await openAudience(() => key("p"));
+  const at = async (i, steps = 0) =>
+    audience.waitForFunction(
+      ([i, n]) => {
+        const s = document.querySelector("deck-stage");
+        return s.index === i && s.revealed === n;
+      },
+      [i, steps],
+    );
+  await at(0);
+  await click("source");
+  const source = p.locator("#ppt-source-dialog");
+  if (await source.locator("pre").count()) {
+    assert.match(
+      await source.textContent(),
+      /GNU AFFERO GENERAL PUBLIC LICENSE/,
+    );
+  } else {
+    assert.equal(await source.locator("a").count(), 4);
+  }
+  await source.locator("button").click();
+  await click("preflight");
+  assert.match(await p.locator("#ppt-dialog-body").textContent(), /观众屏连接/);
+  await key("Escape");
+  await click("rehearsal");
+  const editor = p.locator("#ppt-note-editor");
+  await editor.fill("排练 P");
+  await key("Escape");
+  await click("next");
+  await at(1);
+  assert.match(await editor.inputValue(), /空格/);
+  await p
+    .frameLocator("#ppt-current-frame")
     .locator('[data-deck-active][data-deck-slide="1"]')
     .waitFor();
-  await speaker
-    .frameLocator("iframe")
-    .last()
+  await p
+    .frameLocator("#ppt-next-frame")
     .locator('[data-deck-active][data-deck-slide="2"]')
     .waitFor();
-  await speaker.locator("#next").click();
-  await speaker
-    .frameLocator("iframe")
-    .first()
+  await key("Space");
+  await at(1, 1);
+  await p
+    .frameLocator("#ppt-current-frame")
     .locator("[data-step]")
     .first()
     .waitFor();
-  await speaker.locator("#pen").click();
-  const rect = await speaker.locator("canvas").boundingBox();
-  await speaker.mouse.move(rect.x + 10, rect.y + 10);
-  await speaker.mouse.down();
-  await speaker.mouse.move(rect.x + 130, rect.y + 130);
-  await speaker.mouse.up();
-  const drawn = () =>
-    deck
-      .locator("canvas")
-      .evaluate((c) =>
-        c
+  await key("b");
+  const cover = audience.locator("#ppt-audience-cover");
+  await cover.waitFor();
+  assert.equal(await cover.evaluate((el) => el.style.background), "black");
+  await key("w");
+  await audience.waitForFunction(
+    () =>
+      document.querySelector("#ppt-audience-cover").style.background ===
+      "white",
+  );
+  await key("w");
+  await cover.waitFor({ state: "hidden" });
+  await key("f");
+  await key("End");
+  assert.equal(await index(), 2);
+  await at(1, 1);
+  await key("f");
+  await at(2);
+  await key("Escape");
+  await p.locator(".ppt-overview-page").first().click();
+  await at(0);
+  assert.equal(await editor.inputValue(), "排练 P");
+  for (const tool of ["circle", "pen", "laser"]) {
+    await p.locator('[data-ppt-tool="' + tool + '"]').click();
+    const rect = await p.locator("#ppt-presenter-ink").boundingBox();
+    await p.mouse.move(rect.x + 10, rect.y + 10);
+    await p.mouse.down();
+    await p.mouse.move(rect.x + 120, rect.y + 100, { steps: 5 });
+    if (tool !== "laser") await p.mouse.up();
+    if (tool === "laser") {
+      await audience.waitForFunction(() => {
+        const c = document.querySelector("#ppt-audience-ink");
+        return c
           .getContext("2d")
           .getImageData(0, 0, c.width, c.height)
-          .data.some(Boolean),
+          .data.some(Boolean);
+      });
+    } else {
+      await audience.waitForFunction(
+        () => window.__pptPresenter.debugState().audienceCircles.length === 1,
       );
-  assert.ok(await drawn());
-  await speaker.locator("#clear").click();
-  assert.ok(!(await drawn()));
-  await speaker.locator("#laser").click();
-  await speaker.mouse.move(rect.x + 80, rect.y + 100);
-  assert.ok(await drawn());
-  await speaker.waitForFunction(
-    () => document.querySelector("time").textContent !== "00:00",
-  );
-  await speaker.locator("details button").last().click();
+    }
+    if (tool === "laser") await p.mouse.up();
+    await key("x");
+    await key("Escape");
+    await audience.waitForFunction(
+      () => !window.__pptPresenter.debugState().audienceCircles.length,
+    );
+  }
+  await click("rehearsal");
+  assert.match(await p.locator("#ppt-dialog-title").textContent(), /排练记录/);
+  await click("dialog-close");
+  await audience.close();
+  await p.locator('#ppt-sync[data-state="disconnected"]').waitFor();
+  audience = await openAudience(() => click("reopen"));
+  await at(0);
+  await click("settings");
+  await p.locator('[data-layout-choice="notes"]').click();
+  await p.locator("#ppt-auto-seconds-setting").fill("1");
+  await p.locator('label[for="ppt-auto-enabled-setting"] .ppt-switch').click();
+  assert.ok(await p.locator("#ppt-auto-enabled-setting").isChecked());
+  await click("settings-save");
+  await key("b");
+  await p.waitForTimeout(1250);
+  assert.equal(await index(), 0);
+  await key("b");
+  await at(1);
+  await key("a");
+  const closed = audience.waitForEvent("close");
+  await click("exit");
+  await closed;
+  assert.equal(await index(), 1);
+  assert.equal(await deck.evaluate((s) => s.inert), false);
+  await p.evaluate(() => {
+    window.savedOpen = window.open;
+    window.open = () => null;
+  });
+  await key("p");
+  await p.locator('#ppt-sync[data-state="blocked"]').waitFor();
+  await p.evaluate(() => {
+    window.open = window.savedOpen;
+  });
+  audience = await openAudience(() => click("reopen"));
+  await at(1);
+  const finished = audience.waitForEvent("close");
+  await key("p");
+  await finished;
+  await key("End");
   assert.equal(await index(), 2);
-  await speaker.close();
-  console.log("Keys, steps, fullscreen, speaker, rehearsal, annotation OK");
+  console.log(
+    "Presenter, notes, rehearsal, screens, reconnect, auto, annotations, exit OK",
+  );
   await p.evaluate(async () => {
     const v = document.createElement("video");
     v.controls = true;

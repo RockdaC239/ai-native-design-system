@@ -9,7 +9,7 @@ parser.add_argument("source", type=Path)
 parser.add_argument("output", type=Path)
 args = parser.parse_args()
 html = args.source.read_text()
-license_text = (ROOT / "LICENSE-frontend-slides").read_text()
+
 pattern = re.compile(r"""<script\s+src=["'](?:[^"'<>]*/)?(deck-stage|presenter)\.js["']\s*>\s*</script>""")
 scripts = pattern.findall(html)
 if scripts not in (["deck-stage"], ["deck-stage", "presenter"]):
@@ -18,8 +18,12 @@ if scripts not in (["deck-stage"], ["deck-stage", "presenter"]):
 
 def inline(match):
     source = (ROOT / "runtime" / (match[1] + ".js")).read_text()
-    return "<script>\n" + source + "\n</script>"
+    notice = ""
+    if match[1] == "presenter":
+        license_text = (ROOT / "runtime/AGPL-3.0.txt").read_text()
+        notice = '<script id="ppt-license" type="text/plain">' + license_text + "</script>\n"
+    return notice + "<script>\n" + source + "\n</script>"
 
 
 with args.output.open("x", encoding="utf8") as out:
-    out.write(pattern.sub(inline, html) + "\n<!--\n" + license_text + "-->\n")
+    out.write(pattern.sub(inline, html))

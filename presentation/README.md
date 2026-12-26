@@ -21,7 +21,7 @@ PY
 
 ## Author and play
 
-For a project, copy [deck-stage.js](runtime/deck-stage.js), optionally [presenter.js](runtime/presenter.js), and retain the [MIT notice](LICENSE-frontend-slides). Load once after a single mounted stage. In an app, keep that stage mounted on a dedicated presentation page and make its URL reloadable. Use native controls for local video and audio. Give interactive graphs keyboard controls and mark their container `data-interactive`. Do not place notes or secrets in a distributed file unless intended for its recipients.
+For a stage-only project copy [deck-stage.js](runtime/deck-stage.js) with its embedded MIT notices. For presenter mode also copy [presenter.js](runtime/presenter.js) and [AGPL-3.0.txt](runtime/AGPL-3.0.txt) alongside it. The combined example programs use AGPL-3.0-only. Preserve notices and the corresponding source offer. For a bundled or server deployment include the complete matching sources and build instructions. See [scope and changes](../docs/presentation-audit.md). Load once after a single mounted stage. In an app, keep that stage mounted on a dedicated presentation page and make its URL reloadable. Use native controls for local video and audio. Give interactive graphs keyboard controls and mark their container `data-interactive`. Do not place notes or secrets in a distributed file unless intended for its recipients.
 
 ```html
 <!doctype html>
@@ -50,12 +50,18 @@ For one portable HTML file, author inline CSS, scripts and data resources, then 
 python3 scripts/pack_deck.py presentation/examples/freeform.html /tmp/observation.html
 ```
 
-The packer replaces the plain runtime tags shown above with this version and includes the MIT notice. It leaves other links untouched. Check dependencies offline. Bundle licensed fonts and media locally for project delivery, or document external requirements. The supplied examples use system font fallbacks.
+The packer replaces the plain runtime tags shown above with this version and preserves the MIT notices and embeds the full AGPL text when presenter mode is included. It leaves other links untouched. Check dependencies offline. Bundle licensed fonts and media locally for project delivery, or document external requirements. The supplied examples use system font fallbacks.
 
 - Default 1920 × 1080. Set positive `width` and `height` attributes for another canvas. Use authored units inside the stage. Reserve a narrow lower margin for controls. Fix overflow by editing or splitting content. Scaling cannot repair an overfull source page.
 - Arrows, space, Page Up/Down and horizontal swipe navigate. Forward reveals `data-step` elements in DOM order before advancing. Back goes to the preceding slide. Home, End and 1–9 jump. Move the pointer or tap for progress and fullscreen. Use `#2` to start at page two.
 - Remove `transition="fade"` for immediate changes. Author independent CSS, SVG, Canvas or Web Animations. Use `slidechange` (detail includes slide, previousSlide and zero-based index) and `stepchange` (revealed count) to start/stop work. Methods include `goTo(index)`, `prev()`, `next()` and `reveal(count)`. Gate costly effects on active state and respect reduced motion.
-- Share only the audience window. With the optional companion, press **P** before fullscreen, allow popups, move the console to a private display and test both windows. Draw on the current preview. Markup clears on page change. Rehearsal starts over and displays per-page times in the overview until reset or close. Notes via `data-notes` are optional. Previews track navigation and steps, not live video frames or arbitrary application state. Suppress side effects in preview mode (`?preview`). Use the audience page for interactive demos.
+### Live controls
+
+- For ordinary single-window delivery use the stage as usual. For the optional Guizang console press **P** before sharing. The original window becomes private. Move the new audience window to the projector, share only that window and use its fullscreen control. If blocked or disconnected allow popups and click **重新打开观众屏**. Run **检查** before presenting.
+- **Exit** with **退出 (P)** or **P** in the console. This returns to the same slide and closes the audience window or shows the end cover. Escape dismisses a dialog, leaves editing or annotation, or toggles the page grid. Leave text entry before using shortcuts.
+- **?** shortcuts, **L** laser, **C** circle, **X** clear, **B/W** black/white screen, **F** freeze slide navigation, **A** auto, **R** rehearsal. Draw with 画笔. Settings include layout and timing. Each automatic advance consumes one reveal or moves to the next page. Keep the console visible. The timer pauses automatic advance during annotation, dialogs, blackout or loss of sync.
+- **Notes** are optional. Use stable `data-slide-id` values and `data-notes` on sections, or supply an array in `window.__SPEAKER_NOTES__` before loading the companion. Each entry can include `id`, `title`, `purpose`, `talk` (array), `section`, `transition`, `minutes` (plan only) and `autoAdvanceSeconds`. Edited notes and the last five rehearsals use browser-local storage by pathname, with memory fallback. They do not edit the HTML. Avoid storing sensitive material.
+- Previews synchronize page and reveal count. Video playback, animations and arbitrary app state are independent. Use the audience window for live interactions. Suppress side effects when the URL carries `mode=preview` or `?preview`. Scope authored styles to deck-stage or slide descendants.
 - [Freeform](examples/freeform.html), [FindFire experiment](examples/findfire.html) and [8-Bit Orbit adaptation](examples/orbit.html) use fictional measurements. No approved FindFire presentation system is implied.
 
 ## Gallery

@@ -41,6 +41,8 @@ def compile_catalog():
             for path in paths:
                 if not (ROOT / "presentation" / path).is_file():
                     raise ValueError(path)
+        if row.get("deck") and "presenter.js" in (ROOT / "presentation" / row["deck"]).read_text():
+            row["license"] += " · 演示程序 AGPL-3.0"
         if "colors" in row:
             row["deck"] = "study.html?id=" + row["id"]
         if not (row.get("deck") or row.get("images")):

@@ -4,6 +4,8 @@
 
 ## HTML 演示与 Design Gallery
 
+打开[自由创作样张](presentation/examples/freeform.html)后按 **P**，本窗口变为演讲者控制台，另开观众屏。只分享观众屏。点击控制台右上角 **退出 (P)** 或再按 **P** 返回当前页。按 **?** 查看快捷键。
+
 下载后双击 [showcase/index.html](showcase/index.html)。图库可离线筛选、搜索、复制 ID，点击封面看多页。已配置本地品牌的用户可运行 `python3 scripts/build_showcase.py --local`，打开生成的 `showcase/local.html` 查看独立品牌 Showcase 链接。此文件含本机路径，请勿分享。
 
 - 「做一份 HTML PPT，用 Freeform 自由创作，第二页做交互练习。」
@@ -106,4 +108,6 @@ cp -n shared-design-systems.example.json shared-design-systems.local.json
 
 运行 `python3 tests/check_structure.py` 检查入口结构、路由、文件链接、注册示例及 Git 忽略规则。行为验证按场景记录实际加载、输出和限制。
 
-[MIT License](LICENSE)
+## 许可
+
+默认采用 [MIT](LICENSE)。可选的[归藏演讲者模块](presentation/runtime/presenter.js)及集成它的示例演示程序按 [GNU AGPL 3.0](presentation/runtime/AGPL-3.0.txt) 提供。第三方资源另见[来源、修改与分发说明](docs/presentation-audit.md)。
