@@ -3,7 +3,7 @@
  * Guizang presenter CSS and JS © 2026 op7418
  * https://github.com/op7418/guizang-ppt-skill/blob/93d21bf4a73a851907a6eb00acbf30618236667a/assets/template.html
  * Modified 2026-12-26 by RockdaC239 for deck-stage, optional notes,
- * step synchronization, freehand drawing, exit controls and source access.
+ * step synchronization, single-tab controls, optional audience and source access.
  * Distributed without warranty. See AGPL-3.0.txt or the embedded license.
  */
 (() => {
@@ -28,7 +28,17 @@
   };
   const stage = document.querySelector("deck-stage");
   if (!stage || stage.hasAttribute("preview")) return;
-  const modeParam = new URLSearchParams(location.search).get("mode");
+  // A copied audience URL has no live controller. Open it as an ordinary deck.
+  const entry = new URL(location.href);
+  let modeParam = entry.searchParams.get("mode");
+  if (modeParam === "audience" && (!window.opener || window.opener.closed)) {
+    modeParam = null;
+    for (const key of ["mode", "session", "slide"])
+      entry.searchParams.delete(key);
+    try {
+      history.replaceState(null, "", entry.href);
+    } catch {}
+  }
   if (modeParam === "preview") {
     stage.setAttribute("preview", "");
     stage.querySelectorAll("audio,video").forEach((m) => {
@@ -160,14 +170,16 @@
     }
     window.__pptPresenter = (() => {
       const query = new URLSearchParams(location.search);
-      const requestedMode = query.get("mode") || "deck";
+      const requestedMode = modeParam || "deck";
       const originalTitle = document.title;
       const notes = () => speakerNotes;
       const slideId = (i) =>
         slides[i]?.dataset.slideId || `slide-${String(i + 1).padStart(2, "0")}`;
       const storageKey = (name) => `guizang-ppt-${name}:${location.pathname}`;
       let mode = "deck",
-        session = query.get("session") || Math.random().toString(36).slice(2),
+        session =
+          (modeParam && query.get("session")) ||
+          Math.random().toString(36).slice(2),
         audienceWindow = null;
       let channel = null,
         transportReady = false,
@@ -1174,7 +1186,7 @@
         return [
           {
             label: "观众屏连接",
-            ok: ["synced", "frozen"].includes(syncState()),
+            ok: ["single", "synced", "frozen"].includes(syncState()),
             detail: `当前状态：${document.getElementById("ppt-sync")?.textContent || "未连接"}`,
           },
           {
@@ -1263,6 +1275,7 @@
         });
       }
       function emit(payload, { persist = true } = {}) {
+        if (mode === "presenter" && !audienceOpenedAt) return;
         const message = {
           __guizangPptSync: 1,
           session,
@@ -1302,6 +1315,12 @@
           if (seenNonces.length > 256) seenNonceSet.delete(seenNonces.shift());
         }
         if (mode === "presenter") {
+          if (!audienceOpenedAt) return;
+          if (message.type === "navigate" && !audienceFrozen) {
+            if (message.key === "ArrowLeft") stage.prev();
+            if (message.key === "ArrowRight") stage.next();
+            return;
+          }
           if (message.type === "ready") {
             popupBlocked = false;
             sendGoto(true);
@@ -1385,6 +1404,7 @@
         updateSyncStatus();
       }
       function syncState() {
+        if (!audienceOpenedAt) return "single";
         if (popupBlocked) return "blocked";
         if (audienceWindow && audienceWindow.closed) return "disconnected";
         if (audienceFrozen) return "frozen";
@@ -1409,7 +1429,10 @@
           synced: `已同步 · 第 ${idx + 1} 页`,
         };
         el.dataset.state = state;
-        el.textContent = `观众屏 · ${labels[state]}`;
+        el.textContent =
+          state === "single" ? "单屏模式" : `观众屏 · ${labels[state]}`;
+        document.getElementById("ppt-reopen").textContent =
+          state === "single" ? "打开观众屏" : "重新打开观众屏";
       }
       function reopenAudience() {
         initTransport();
@@ -1430,20 +1453,18 @@
         if (!audienceWindow) popupBlocked = true;
         updateSyncStatus();
       }
-      function enterPresenter(openAudience = true) {
+      function enterPresenter() {
         if (mode === "presenter") return;
         mode = "presenter";
         stage.inert = true;
         stage.querySelectorAll("video,audio").forEach((media) => media.pause());
         timedSlideIndex = idx;
-        initTransport();
         mountShell();
         document.body.classList.remove("ppt-audience", "ppt-preview");
         document.body.classList.add("ppt-presenter");
         document.title = `演讲者视图 · ${originalTitle}`;
         updateShell();
         armAutoAdvance();
-        if (openAudience) reopenAudience();
       }
       function exitPresenter() {
         setAnnotationTool("none");
@@ -1465,6 +1486,7 @@
         emit({ type: "bye" });
         audienceWindow = null;
         audienceOpenedAt = 0;
+        popupBlocked = false;
         lastAckAt = 0;
         lastAckIndex = -1;
         lastAckSeq = -1;
@@ -1522,6 +1544,15 @@
           if (e.key === "Escape") e.target.blur();
           return true;
         }
+        if (
+          mode === "audience" &&
+          ["ArrowLeft", "ArrowRight"].includes(e.key) &&
+          !e.target.closest?.("audio,video")
+        ) {
+          e.preventDefault();
+          emit({ type: "navigate", key: e.key }, { persist: false });
+          return true;
+        }
         if (mode === "audience" || mode === "preview") return true;
         if (
           mode === "deck" &&
@@ -1531,7 +1562,7 @@
           !e.altKey
         ) {
           e.preventDefault();
-          enterPresenter(true);
+          enterPresenter();
           return true;
         }
         if (mode !== "presenter") return false;
@@ -1626,7 +1657,7 @@
       function initMode() {
         if (requestedMode === "audience") initAudience();
         else if (requestedMode === "preview") initPreview();
-        else if (requestedMode === "presenter") enterPresenter(false);
+        else if (requestedMode === "presenter") enterPresenter();
       }
       setInterval(() => {
         if (mode === "presenter") {
@@ -1634,7 +1665,11 @@
           renderInks();
           updateAutoAdvance();
         } else if (mode === "audience") renderInks();
-        if (mode === "presenter" && Date.now() - lastPingAt > 900) {
+        if (
+          mode === "presenter" &&
+          audienceOpenedAt &&
+          Date.now() - lastPingAt > 900
+        ) {
           lastPingAt = Date.now();
           if (audienceWindow?.closed) updateSyncStatus();
           emit({ type: "ping", index: idx, seq });
@@ -1698,7 +1733,7 @@
           true,
         );
     } else if (modeParam !== "preview") {
-      control("P", "演讲者模式 (P)", () => presenter.enterPresenter(true));
+      control("P", "演讲者模式 (P)", () => presenter.enterPresenter());
     }
     if (modeParam !== "preview")
       control("源码", "AGPL · 源码与许可", showSource);

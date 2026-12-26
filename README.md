@@ -4,7 +4,7 @@
 
 ## HTML 演示与 Design Gallery
 
-打开[自由创作样张](presentation/examples/freeform.html)后按 **P**，本窗口变为演讲者控制台，另开观众屏。只分享观众屏。点击控制台右上角 **退出 (P)** 或再按 **P** 返回当前页。按 **?** 查看快捷键。
+打开[自由创作样张](presentation/examples/freeform.html)后按 **P**，当前标签页进入演讲者控制台。再按 **P** 或点击右上角 **退出 (P)** 返回当前页。双屏时手动点击 **打开观众屏**，只分享观众屏。按 **?** 查看快捷键。
 
 下载后双击 [showcase/index.html](showcase/index.html)。图库可离线筛选、搜索、复制 ID，点击封面看多页。已配置本地品牌的用户可运行 `python3 scripts/build_showcase.py --local`，打开生成的 `showcase/local.html` 查看独立品牌 Showcase 链接。此文件含本机路径，请勿分享。
 
