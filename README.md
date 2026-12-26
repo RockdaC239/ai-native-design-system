@@ -2,6 +2,16 @@
 
 一个面向 Codex 的专业设计体系集成与调度 Skill。根据任务选择 Geist、IBM Design Language 或 Carbon，按需加载来源、知识、工程实现和审计规则，再独立适配外部品牌。保留原有产品、商业出版物、品牌和演示设计方法。
 
+## HTML 演示与 Design Gallery
+
+下载后双击 [showcase/index.html](showcase/index.html)。图库可离线筛选、搜索、复制 ID，点击封面看多页。已配置本地品牌的用户可运行 `python3 scripts/build_showcase.py --local`，打开生成的 `showcase/local.html` 查看独立品牌 Showcase 链接。此文件含本机路径，请勿分享。
+
+- 「做一份 HTML PPT，用 Freeform 自由创作，第二页做交互练习。」
+- 「用 FindFire Design System 做培训课件，版式自由创作。」先核验绑定。pending 时只能做明确授权的实验，不能当作已批准规范。
+- 「做 HTML Slides，选模板 8-bit-orbit，带排练功能。」也可指定专业体系，例如 Geist、Carbon 或 IBM Design Language。
+
+[演示操作与单文件打包](presentation/README.md) · [三条路径对照](tests/visual/presentation-cases.png) · [技术与许可审计](docs/presentation-audit.md)
+
 ## 选择专业设计 Provider
 
 | Provider | 应用方向 |

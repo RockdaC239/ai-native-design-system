@@ -1,6 +1,6 @@
 ---
 name: ai-native-design-system
-description: Use when designing or auditing product UI/UX, frontend visuals, brand identity, brochures, casebooks, catalogs, reports, marketing collateral or presentations. Build, apply or maintain UI, brand and cross-medium design systems, including DESIGN.md, tokens and visual showcases. Govern design assets across projects and integrate design knowledge or aesthetic feedback.
+description: Use when designing or auditing product UI/UX, frontend visuals, brand identity, brochures, casebooks, catalogs, reports, marketing collateral or presentations including HTML PPT, interactive courseware, HTML slides and 演示课件. Build, apply or maintain UI, brand and cross-medium design systems, including DESIGN.md, tokens and visual showcases. Govern design assets across projects and integrate design knowledge or aesthetic feedback.
 ---
 
 # AI Native Design System
@@ -13,7 +13,7 @@ At intake, read [Design Asset Governance](core/asset-governance.md) and identify
 
 ## Select design sources
 
-Before designing or applying a system, read [professional provider selection](core/provider-selection.md) and the [provider registry](providers/registry.json). Select one provider by explicit ID/alias or recommend by medium and task. Read its manifest and INDEX, then only the relevant topic files. Consult indexed official sources for uncovered detail. Never silently blend the providers. Use [design system discovery and selection](core/system-selection.md) independently for project and shared brand rules. State the source responsibilities, brand overrides and gaps. Existing local-system maintenance can continue through the project route. For a knowledge-only task, follow the evolution route directly.
+Before designing or applying a system, read [professional provider selection](core/provider-selection.md) and the [provider registry](providers/registry.json). Select one provider by explicit ID/alias or recommend by medium and task. For HTML slides, Freeform may proceed without a provider. A template or brand ID does not select a provider. Read its manifest and INDEX, then only the relevant topic files. Consult indexed official sources for uncovered detail. Never silently blend the providers. Use [design system discovery and selection](core/system-selection.md) independently for project and shared brand rules. State the source responsibilities, brand overrides and gaps. Existing local-system maintenance can continue through the project route. For a knowledge-only task, follow the evolution route directly.
 
 ## Route the task
 
@@ -27,6 +27,7 @@ Open only the matching files and the supporting references needed by that task. 
 | Paginated brochure, casebook, catalog, handbook or report | [Editorial design](disciplines/editorial.md) and the [design process](core/design-process.md) for complete work. Add [Marketing design](disciplines/marketing.md) for a commercial objective. |
 | Campaign messaging, sales collateral or promotional graphics | [Marketing design](disciplines/marketing.md). Add the module for its medium and the [design process](core/design-process.md) for complete work. |
 | Identity, brand expression or visual guidelines | [Brand design](disciplines/brand.md) and the [design process](core/design-process.md) for a full identity. Add the system route above when the brief builds or changes the brand system itself. Use existing brand rules directly for local changes. |
+| HTML PPT, HTML Slides, interactive slide courseware or live browser deck | [Presentation design](disciplines/presentation.md#html-presentation) → [Runtime and authoring](presentation/README.md). Default to Freeform for unspecified layout. |
 | Pitch, business proposal or presentation layout | [Presentation design](disciplines/presentation.md) and the [design process](core/design-process.md) for a complete deck. Add [Marketing design](disciplines/marketing.md) for a persuasive brief. Route a reading-first paginated proposal to Editorial. |
 | Absorb an external design source, capture enduring feedback, or evolve skill rules | [Evolution workflow](evolution/workflow.md). Load the intended destination to check scope and conflicts. |
 

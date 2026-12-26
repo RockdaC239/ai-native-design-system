@@ -53,3 +53,7 @@ Use [visual QA](visual-qa.md) and the applicable discipline. Open the actual pre
 - **Hybrid.** Inspect each medium in its own delivery conditions. Review shared cues across paired samples, verify what is inherited or adapted, and check that the presentation of each medium suits its audience and use.
 
 Report the artifact revision, preview conditions, samples and states inspected, changes after review and any limits. Mark any proof that could not be rendered or assessed as provisional.
+
+## Shared browsing entry
+
+The [Design Gallery](../showcase/index.html) brings together existing provider proofs, independent brand Showcase links and optional slide resources. Follow the [refresh instructions](../presentation/README.md#gallery). Keep owner assets in place. A preview is evidence of an experiment or example, and does not approve a pending system.
