@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Style study</title>
+  <style>
+    body {
+      margin: 0;
+    }
+    section {
+      background: var(--paper);
+      color: var(--ink);
+      padding: 100px;
+      font: 50px system-ui;
+    }
+    header,
+    footer {
+      font: 36px monospace;
+      display: flex;
+      justify-content: space-between;
+      border-top: 3px solid;
+      padding-top: 22px;
+    }
+    h1 {
+      margin: 190px 0 0;
+      font-size: 188px;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+    footer {
+      position: absolute;
+      bottom: 96px;
+      left: 100px;
+      right: 100px;
+    }
+    i {
+      display: block;
+      position: absolute;
+      right: 125px;
+      top: 240px;
+      width: 590px;
+      height: 590px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+    h2 {
+      font-size: 112px;
+    }
+    article {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 2px solid;
+      padding: 34px 0;
+    }
+    .editorial section,
+    .vintage-editorial section,
+    .paper-ink section,
+    .dark-botanical section {
+      font-family:
+        Georgia,
+        Songti SC,
+        serif;
+    }
+    .editorial h1,
+    .paper-ink h1 {
+      font-weight: 400;
+      font-style: italic;
+    }
+    .editorial i {
+      background: repeating-radial-gradient(
+        circle at 28% 65%,
+        var(--accent) 0 6px,
+        transparent 7px 16px
+      );
+    }
+    .swiss i,
+    .swiss-modern i {
+      border-radius: 0;
+      height: 650px;
+      top: 200px;
+    }
+    .swiss h1,
+    .swiss-modern h1 {
+      font-size: 210px;
+      letter-spacing: -0.07em;
+    }
+    .bold-signal h1 {
+      background: var(--accent);
+      color: #1a1a1a;
+      padding: 50px;
+      margin-top: 80px;
+    }
+    .bold-signal i {
+      display: none;
+    }
+    .electric-studio section {
+      background: linear-gradient(white 50%, var(--accent) 50%);
+      color: black;
+    }
+    .electric-studio i {
+      background: linear-gradient(var(--accent) 50%, white 50%);
+      top: 245px;
+    }
+    .creative-voltage section {
+      background: linear-gradient(90deg, var(--accent) 54%, var(--paper) 54%);
+    }
+    .creative-voltage i {
+      background: transparent;
+      border: 30px solid #d4ff00;
+      transform: skew(-25deg) scale(0.7, 1);
+    }
+    .dark-botanical i {
+      background: radial-gradient(ellipse, #e8b4b8, transparent 68%);
+      filter: blur(35px);
+    }
+    .dark-botanical h1,
+    .vintage-editorial h1 {
+      text-align: center;
+      font-weight: 400;
+      position: relative;
+    }
+    .notebook-tabs section {
+      border: 50px solid #2d2d2d;
+    }
+    .notebook-tabs i,
+    .pastel-geometry i {
+      background: var(--accent);
+      top: 186px;
+      height: 140px;
+      width: 185px;
+      right: 0;
+      border-radius: 70px 0 0 70px;
+      box-shadow:
+        0 150px #c7b8ea,
+        0 300px #f4b8c5,
+        0 450px #a8d8ea;
+    }
+    .pastel-geometry section {
+      border: 48px solid #c8d9e6;
+    }
+    .pastel-geometry i {
+      transform: rotate(90deg);
+      width: 465px;
+      right: -55px;
+      top: 442px;
+      border-radius: 100px;
+    }
+    .split-pastel section {
+      background: linear-gradient(90deg, var(--paper) 50%, var(--accent) 50%);
+    }
+    .split-pastel i {
+      background: #c8f0d8;
+      box-shadow: 50px 40px #f0d4e0;
+    }
+    .vintage-editorial i {
+      border-radius: 0;
+      transform: rotate(35deg) scale(.82);
+      right: 250px;
+    }
+    .neon-cyber section {
+      background-image:
+        linear-gradient(#00ffcc22 2px, transparent 2px),
+        linear-gradient(90deg, #00ffcc22 2px, transparent 2px);
+      background-size: 64px 64px;
+    }
+    .neon-cyber i {
+      background: none;
+      border: 14px solid var(--accent);
+      box-shadow:
+        0 0 70px var(--accent),
+        inset 0 0 70px var(--accent);
+    }
+    .terminal-green section {
+      font-family: monospace;
+      background-image: repeating-linear-gradient(transparent 0 5px, #0005 6px);
+    }
+    .terminal-green i {
+      border-radius: 0;
+      width: 130px;
+      height: 32px;
+      top: 630px;
+    }
+    .paper-ink i {
+      background: none;
+      border: 4px solid var(--accent);
+    }
+    .paper-ink h1:first-letter {
+      color: var(--accent);
+    }
+    section + section i {
+      display: none;
+    }
+  </style>
+  <body>
+    <deck-stage
+      ><section>
+        <header>FIELD STUDY <span>01 / 02</span></header>
+        <i></i>
+        <h1>Measure<br />the wait</h1>
+        <footer></footer>
+      </section>
+      <section>
+        <header>OBSERVATIONS <span>02 / 02</span></header>
+        <h2>Time to first result</h2>
+        <article>Trial 01 <b>4 seconds</b></article>
+        <article>Trial 02 <b>5 seconds</b></article>
+        <article>Trial 03 <b>6 seconds</b></article>
+      </section></deck-stage
+    >
+    <script src="../showcase/catalog.js"></script>
+    <script>
+      const item = catalog.find(
+        (r) => r.id === new URLSearchParams(location.search).get("id"),
+      );
+      document.title = item.name;
+      document.body.className =
+        item.id +
+        " " +
+        (item.group === "Guizang"
+          ? item.source.includes("swiss")
+            ? "swiss"
+            : "editorial"
+          : "");
+      item.colors
+        .split(" ")
+        .forEach((c, i) =>
+          document.body.style.setProperty(
+            "--" + ["paper", "ink", "accent"][i],
+            "#" + c,
+          ),
+        );
+      document.querySelector("footer").textContent =
+        item.name + "　/　" + item.use;
+    </script>
+    <script src="runtime/deck-stage.js"></script>
+  </body>
+</html>

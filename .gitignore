@@ -4,3 +4,4 @@
 /tests/provider-validation/node_modules/
 /tests/provider-validation/.build/
 **/__pycache__/
+/showcase/local.html

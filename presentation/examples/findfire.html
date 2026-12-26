@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>FindFire　/　觅火科技　　　培训样张</title
+  ><style>
+    body {
+      margin: 0;
+    }
+    section {
+      padding: 90px 112px;
+      font: 42px/1.45 system-ui;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 150px;
+      line-height: 1.13;
+      letter-spacing: -4px;
+    }
+    h2 {
+      font-size: 90px;
+      margin: 80px 0;
+    }
+    header,
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font: 32px system-ui;
+    }
+    footer {
+      position: absolute;
+      bottom: 86px;
+      left: 112px;
+      right: 112px;
+    }
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    section {
+      background: white;
+      color: #18201d;
+    }
+    header {
+      font-weight: 700;
+      border-bottom: 2px solid;
+      padding-bottom: 32px;
+    }
+    h1 {
+      margin: 155px 0 60px;
+    }
+    aside {
+      position: absolute;
+      right: 112px;
+      top: 245px;
+      display: flex;
+      gap: 25px;
+      align-items: flex-end;
+      height: 630px;
+    }
+    i {
+      background: #ff5a1f;
+      width: 160px;
+      height: 100%;
+    }
+    i:first-child {
+      height: 36%;
+    }
+    i:nth-child(2) {
+      height: 68%;
+    }
+    button {
+      border: 0;
+      background: #f2f2f2;
+      width: 31%;
+      padding: 48px 0;
+      margin-right: 1%;
+    }
+    button[aria-pressed="true"],
+    section:last-child {
+      background: #ff5a1f;
+    }
+    output {
+      display: block;
+      margin-top: 85px;
+      font-size: 56px;
+    }
+    section:last-child h1 {
+      color: white;
+      font-size: 180px;
+    }
+  </style>
+  <body>
+    <deck-stage transition="fade"
+      ><section data-notes="这是演示用的测量数据。">
+        <header>FindFire　/　觅火科技　　　培训样张<span>01 / 03</span></header>
+        <h1>从现象到证据<br />记录操作耗时</h1>
+        <p>实操课　01　 /　 搜索体验</p>
+        <aside><i></i><i></i><i></i></aside>
+        <footer>学习目标　　让同伴能复查你的结论。</footer>
+      </section>
+      <section data-notes="依次点击流程节点。">
+        <header>FindFire　/　觅火科技　　　培训样张<span>02 / 03</span></header>
+        <h2>如何验证“搜索很慢”？</h2>
+        <button
+          aria-pressed="true"
+          onclick="
+            this.parentNode
+              .querySelectorAll('button')
+              .forEach((b) => b.setAttribute('aria-pressed', b === this));
+            this.parentNode.querySelector('output').textContent =
+              '从点击搜索开始，到首条结果出现为止。';
+          "
+        >
+          01　定义</button
+        ><button
+          aria-pressed="false"
+          onclick="
+            this.parentNode
+              .querySelectorAll('button')
+              .forEach((b) => b.setAttribute('aria-pressed', b === this));
+            this.parentNode.querySelector('output').textContent =
+              '保持网络条件不变，重复搜索三次。';
+          "
+        >
+          02　测量</button
+        ><button
+          aria-pressed="false"
+          onclick="
+            this.parentNode
+              .querySelectorAll('button')
+              .forEach((b) => b.setAttribute('aria-pressed', b === this));
+            this.parentNode.querySelector('output').textContent =
+              '三次分别耗时 4 秒、5 秒和 6 秒。';
+          "
+        >
+          03　记录</button
+        ><output>从点击搜索开始，到首条结果出现为止。</output>
+        <footer>选择步骤，查看操作方法。</footer>
+      </section>
+      <section data-notes="请学员交换记录。">
+        <header>FindFire　/　觅火科技　　　培训样张<span>03 / 03</span></header>
+        <h1>现场练习</h1>
+        <p>用三次读数描述一次操作。<br />请同伴按相同条件复测，比较结果。</p>
+      </section></deck-stage
+    >
+    <script src="../runtime/deck-stage.js"></script>
+    <script src="../runtime/presenter.js"></script>
+  </body>
+</html>

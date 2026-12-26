@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>LAB 01　 //　 8-BIT ORBIT</title
+  ><style>
+    body {
+      margin: 0;
+    }
+    section {
+      padding: 90px 112px;
+      font: 42px/1.45 system-ui;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: 150px;
+      line-height: 1.13;
+      letter-spacing: -4px;
+    }
+    h2 {
+      font-size: 90px;
+      margin: 80px 0;
+    }
+    header,
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font: 32px system-ui;
+    }
+    footer {
+      position: absolute;
+      bottom: 86px;
+      left: 112px;
+      right: 112px;
+    }
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    section {
+      background: #0a0e27;
+      background-image:
+        linear-gradient(#5edcf415 2px, transparent 2px),
+        linear-gradient(90deg, #5edcf415 2px, transparent 2px);
+      background-size: 40px 40px;
+      color: #5edcf4;
+      text-align: center;
+      font-family: monospace;
+    }
+    header,
+    footer {
+      font: bold 36px monospace;
+      color: #f0a6ca;
+    }
+    h1 {
+      font: 900 190px/1 monospace;
+      margin: 150px 0 45px;
+      text-shadow:
+        6px 6px #f4d03f,
+        14px 14px #0f1b3d;
+    }
+    article {
+      display: inline-block;
+      text-align: left;
+      border: 5px solid;
+      padding: 58px;
+      background: #0f1b3d;
+      box-shadow: 16px 16px #f0a6ca;
+      line-height: 2;
+    }
+    strong {
+      color: #f4d03f;
+    }
+    p {
+      font: bold 64px system-ui;
+    }
+    section:last-child {
+      background-color: #5edcf4;
+      color: #0a0e27;
+    }
+    section:last-child header {
+      color: inherit;
+    }
+  </style>
+  <body>
+    <deck-stage transition="fade"
+      ><section data-notes="读出本关目标。">
+        <header>LAB 01　 //　 8-BIT ORBIT<span>01 / 03</span></header>
+        <h1>DATA QUEST</h1>
+        <p>从现象到证据</p>
+        <footer>★ ★ ★ <strong>PRESS SPACE TO START</strong> LV.01</footer>
+      </section>
+      <section data-notes="逐步展示计时结果。">
+        <header>LAB 01　 //　 8-BIT ORBIT<span>02 / 03</span></header>
+        <h2>任务 01　 /　 “搜索很慢”？</h2>
+        <article>
+          START　点击搜索　→　首条结果出现<br /><span data-step
+            >RUN 01　 4 s　　 RUN 02　 5 s　　 RUN 03　 6 s</span
+          ><br /><strong data-step
+            >RESULT　同一网络，三次耗时 4 至 6 秒。</strong
+          >
+        </article>
+      </section>
+      <section data-notes="请同伴复测。">
+        <header>LAB 01　 //　 8-BIT ORBIT<span>03 / 03</span></header>
+        <h1>YOUR TURN</h1>
+        <p>选一个操作，记录三次耗时。<br />交换记录，让队友复测。</p>
+      </section></deck-stage
+    >
+    <script src="../runtime/deck-stage.js"></script>
+    <script src="../runtime/presenter.js"></script>
+  </body>
+</html>
