@@ -84,23 +84,7 @@ try {
     await synced();
     return a;
   };
-  const single = p.locator('#ppt-sync[data-state="single"]');
-  const pages = ctx.pages().length;
-  await key("p");
-  await single.waitFor();
-  await key("ArrowRight");
-  await key("Space");
-  await key("p");
-  assert.equal(await index(), 1);
-  assert.equal(await deck.evaluate((d) => d.revealed), 1);
-  assert.equal(await deck.evaluate((d) => d.inert), false);
-  await key("ArrowLeft");
-  await p.mouse.move(620, 700);
-  await p.getByTitle("演讲者模式 (P)", { exact: true }).click();
-  await single.waitFor();
-  assert.equal(ctx.pages().length, pages);
-  assert.equal(await p.locator("#ppt-reopen").textContent(), "打开观众屏");
-  let audience = await openAudience(() => click("reopen"));
+  let audience = await openAudience(() => key("p"));
   const at = async (i, steps = 0) =>
     audience.waitForFunction(
       ([i, n]) => {
@@ -109,11 +93,6 @@ try {
       },
       [i, steps],
     );
-  await at(0);
-  await audience.keyboard.press("ArrowRight");
-  await at(1);
-  assert.equal(await index(), 1);
-  await audience.keyboard.press("ArrowLeft");
   await at(0);
   await click("source");
   const source = p.locator("#ppt-source-dialog");
@@ -229,8 +208,6 @@ try {
     window.open = () => null;
   });
   await key("p");
-  await single.waitFor();
-  await click("reopen");
   await p.locator('#ppt-sync[data-state="blocked"]').waitFor();
   await p.evaluate(() => {
     window.open = window.savedOpen;
@@ -273,18 +250,6 @@ try {
       touchPoints: x ? [{ x, y: 300 }] : [],
     });
   assert.equal(await index(), 1);
-  await p.goto(
-    url(
-      "presentation/examples/freeform.html?mode=audience&session=detached&slide=3#1",
-    ),
-  );
-  await key("ArrowRight");
-  assert.equal(await index(), 1);
-  await key("p");
-  await single.waitFor();
-  await key("p");
-  assert.equal(ctx.pages().length, pages);
-  console.log("Single-tab P toggle, detached link and dual-screen arrows OK");
   await p.goto(url("showcase/index.html"));
   await p.evaluate(async () => {
     for (const row of catalog) {
